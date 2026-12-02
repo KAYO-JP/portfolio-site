@@ -38,6 +38,31 @@ const WORKS = [
     subTerm: '設計・デザイン 7/1〜7/10、コーディング 7/10〜7/25',
     beforeLabel: 'BEFORE', beforeNote: '初期案。暗めのアースカラーで検証したバージョン', afterLabel: 'AFTER', afterNote: '視認性と親しみやすさを高めた最終配色' },
 
+  { slug: 'quadrat-hp', type: 'Webサイト', status: 'QUADRAT', featured: true, summary: 'Instagramから来た人に、作品と作り手をもう一歩知ってもらう', thumb: 'assets/qhp-thumb.webp', hero: 'assets/qhp-hero.webp', before: 'assets/pf-hero-02.webp', after: 'assets/qhp-hero.webp', url: 'https://kayo39.jp/quadrat/', pcFull: 'assets/qhp_pc-full.webp', spFull: 'assets/qhp_sp-full.webp', title: 'QUADRAT HP', t1: 'Webサイト', t2: 'QUADRAT', t3: '情報設計・デザイン・コーディング',
+    goal: 'Instagramから来た人に、作品と作り手をもう一歩知ってもらう',
+    points: ['見た人に思ってほしい4つ（飾ってもいいかも／どこで売っている／誰が描いている／どう描いている）の順に、セクションを並べた', '白と黒で秩序をつくり、オレンジは「ズレ」の色にした。見てほしい所と、触れたときだけに出す', 'スマホで来る人に合わせて、端末ごとに「出さないもの」を決めた。動画は後から軽く読み込む'],
+    lede: '2021年から続けているアートブランドの、名刺がわりのサイト。「日常に、そっと違和感を。」を、画面のルールと動きに置き換えました。職業訓練の卒業制作として発表しています。',
+    leadIssue: 'Instagramの投稿1枚では、作品の向こう側まで伝えきれない。',
+    subIssue: 'SNSはもう数年続けていて、HPを何のために作るのかでいちばん悩んだ。ギャラリーやポートフォリオとも、見せたいものが重なっていた。そこで、SNSは見つけてもらう入口、HPはもう一歩深く知ってもらう場所、と役割を分けた。サイトごとに、目的を1行で決めた。',
+    leadGoal: '作品を売る場所ではなく、名刺がわりのサイトにする。',
+    subGoal: '見終わった人に、Instagramに戻ってフォローし、続きを追いかけてもらう。販売や受注の導線は入れていない。',
+    leadTarget: 'Instagramで作品を見て「いいな」と思い、プロフィールのリンクから来た人。',
+    subTarget: '2人目は、アートは好きだけど家に飾ったことはない人。暮らしに置いた姿を具体的に見せて、「うちにも飾ってもいいかも」と思ってもらう。',
+    leadDesign: '四角の秩序に、少しだけズレ。',
+    subDesign: 'ふだんの画面は白と #262626 だけ。オレンジ #FF5F00 はズレの色として、見てほしい所と触れたときだけに出す。カーソルや目印も四角から作った。見出しは太いゴシックの詰め組みで、ポスターの文字のように大きさだけで強弱をつけた。ロゴが拡大して入口になり、輪のなかから制作動画が広がる。',
+    tools: 'HTML / CSS / JavaScript（GSAP・ScrollTrigger）/ PHP / Claude Code',
+    subTools: 'Makingでは、noteの記事とYouTubeの動画をPHPで取り込み、自動で表示している。動画は後から読み込み、スマホには軽い動画を出す。PageSpeedはモバイル72点・PC97点。',
+    term: '2026年10月〜12月',
+    subTerm: '構想・調査 10月下旬、デザイン・コーディング 10/28〜11/1、コンセプトの見直しと改修 11月、卒業制作として発表 12月',
+    designPoints: [
+      { h: '見た人に、思ってほしい4つ', t: '「飾ってもいいかも」「どこで売っている」「誰が描いている」「どう描いている」。この4つを先に決めて、最後はInstagramのフォローをゴールにした。', img: 'assets/qhp-slide-05.webp' },
+      { h: '四角の秩序に、少しだけズレ', t: 'ブランドの考え方を、そのまま画面のルールにした。白と黒が秩序、オレンジがズレ。カーソルも目印も四角から作った。', img: 'assets/qhp-slide-07.webp' },
+      { h: 'スクロールで、1枚ずつめくる', t: 'ポスターを1枚ずつめくって、暮らしに飾った姿を見せる。止まってほしい場所はカードにして、立ち止まって見る感覚をつくった。', img: 'assets/qhp-slide-08.webp' },
+      { h: '作る前に、目的を1行で決める', t: 'いちばん難しかったのは、HPの立ち位置を決めること。サイトごとに目的を1行で決めたら、構成もデザインも決まった。', img: 'assets/qhp-slide-12.webp' }
+    ],
+    slides: { title: '卒業制作の発表スライド', note: '職業訓練の卒業制作として、2026年12月に発表したスライド（全14枚）です。', count: 14, src: 'assets/qhp-slide-{n}.webp' },
+    beforeLabel: 'v1（2026年7月）', beforeNote: 'ギャラリーとHPを、1つのサイトにまとめていた最初の版', afterLabel: 'HP（v2）', afterNote: 'ロゴが拡大して入口になる、名刺がわりの1枚サイト' },
+
   { slug: 'dental-clinic', type: 'Webサイト', status: '課題・トレース', featured: true, summary: '来院への心理的ハードルを下げる', thumb: 'assets/pf-alt-04.webp', hero: 'assets/pf-hero-04.webp', before: 'assets/pf-b-04.webp', after: 'assets/pf-a-04.webp', goal: "来院への心理的ハードルを下げる", points: ["治療目的と美容目的で入口を分け、それぞれの不安に先に答える構成にした","費用と施術内容を早い段階に置き、検索時の不安を残さないようにした","オフホワイトとベージュ・ゴールドで、医療機関特有の冷たさを緩和した"], title: '歯科医院Webサイト', pcFull: 'assets/dentalPcFull.webp', t1: 'Webサイト', t2: '課題・トレース', t3: 'リサーチ・情報設計・デザイン',
     lede: '来院をためらうユーザーの心理的ハードルを下げる。競合分析から情報設計、デザインまでを担当しました。',
     leadIssue: '審美歯科に興味はあるが、敷居の高さを感じて来院をためらうユーザーの心理的ハードルを下げること。',
@@ -133,16 +158,13 @@ const WORKS = [
 
   { slug: 'quadrat-gallery', type: 'Webサイト', status: 'QUADRAT', featured: false, summary: 'アートブランドそのものの表現', thumb: 'assets/pf-alt-02.webp', hero: 'assets/pf-hero-02.webp', before: 'assets/pf-b-02.webp', after: 'assets/pf-a-02.webp', goal: "アートブランドそのものの表現", points: ["作品が主役になるよう余白を最優先し、装飾を削って整然としたグリッドに寄せた","額縁ごと作品を並べ、クリックで全画面表示に切り替える鑑賞体験をつくった","カラーパレットを3回組み替え、硬質さと温かみの中間に着地させた"], title: 'QUADRAT art gallery', url: 'works/quadrat-v1/',
     update: {
-      date: '2026年10月',
-      title: '1つのサイトから、3つの役割へ。URLと構造を作り直した',
+      date: '2026年10月〜',
+      title: 'HPを独立させて、ギャラリー・ポートフォリオと役割を分けた',
       rows: [
-        ['きっかけ', '作品が増えるにつれて、HP・ギャラリー・ポートフォリオの役割が混ざってきた。', '見る人が「どこに何があるか」で迷わない構造にしたいと考えた。上の「公開中のサイト」は、7月に作った最初の版（v1）。'],
-        ['変えたこと', 'URLと階層を整理し、QUADRATハブ・ギャラリー・ポートフォリオの3つに役割を分けた。', 'ハブは /quadrat/、作品は /gallery/、制作実績は /portfolio/。旧URLは301転送で引き継いだ。ギャラリーは白背景・額縁と影なしに揃えてハブと世界観をそろえ、ハブへ戻るリンクを追加。ハブは背景色の切替を太陽／月のアイコンにし、制作の様子の動画を挟み、スマホでもヘッダーが収まるよう調整した。'],
-        ['軽くした', 'ポートフォリオの重い画像9枚をWebPにして、64MBから約3MBへ。', '全ページのスクリーンショットは、縦長のまま画質を保って容量だけ減らした。'],
-        ['考え方', '「どう見せるか」より「どう伝わる構造か」。', '作品データは1か所で管理し、並びを変えてもURLが変わらないslug方式にした。旧リンクも切れない。']
+        ['その後', 'QUADRATのサイトを、HP・ギャラリー・ポートフォリオの3つに分けた。', 'HPの作り直しは、作品「QUADRAT HP」にまとめています。']
       ],
       links: [
-        { label: 'QUADRAT HP（v2）', href: '../quadrat/' },
+        { label: 'QUADRAT HP の作品ページ', href: 'work.html?w=quadrat-hp' },
         { label: 'Gallery（v2）', href: '../gallery/' }
       ]
     },

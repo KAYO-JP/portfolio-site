@@ -348,10 +348,75 @@
       '</div>';
   }
 
+  // 見出しの記号（A, B, C…）。その作品にあるセクションだけを順に数える
+  function secL(w, name) {
+    var has = {
+      dp: !!(w.designPoints && w.designPoints.length),
+      slides: !!w.slides,
+      live: !!w.url,
+      full: !w.url && !w.hideFull && !!(w.pcFull || w.spFull),
+      update: !!w.update
+    };
+    var seq = ['dp', 'slides', 'live', 'full', 'update'];
+    var n = 2;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i] === name) return 'ABCDEFGH'.charAt(n);
+      if (has[seq[i]]) n++;
+    }
+    return '';
+  }
+
+  // 発表資料などのスライド（slides: { note, count, src: 'assets/xxx-{n}.webp' }）。横にめくって見る
+  function slidesView(w) {
+    var d = w.slides;
+    if (!d) return '';
+    var imgs = '';
+    for (var i = 1; i <= d.count; i++) {
+      imgs += '<img src="' + d.src.replace('{n}', pad2(i)) + '" alt="' + (d.title || 'スライド') + ' ' + i + '枚目"' +
+        (i > 1 ? ' loading="lazy"' : '') + ' draggable="false">';
+    }
+    return '' +
+      '<section class="det-sec deck">' +
+        '<div class="det-sec-head"><span>' + secL(w, 'slides') + '</span><h2>' + (d.title || 'スライド') + '</h2></div>' +
+        (d.note ? '<p class="det-notice" style="margin-bottom:24px">' + d.note + '</p>' : '') +
+        '<div class="blueprint deck-frame">' + CORNERS +
+          '<div class="deck-track" tabindex="0" aria-label="' + (d.title || 'スライド') + '（左右にめくれます）">' + imgs + '</div>' +
+        '</div>' +
+        '<div class="deck-foot">' +
+          '<button type="button" class="btn btn-secondary deck-prev" aria-label="前のスライド">←</button>' +
+          '<span class="deck-count"><b>01</b> / ' + pad2(d.count) + '</span>' +
+          '<button type="button" class="btn btn-secondary deck-next" aria-label="次のスライド">→</button>' +
+          '<span class="deck-hint">スワイプ、または矢印でめくれます</span>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function bindDeck() {
+    var decks = document.querySelectorAll('.deck');
+    Array.prototype.forEach.call(decks, function (deck) {
+      var track = deck.querySelector('.deck-track');
+      var count = deck.querySelector('.deck-count b');
+      var total = track.children.length;
+      var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      function cur() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+      function go(i) {
+        i = Math.max(0, Math.min(total - 1, i));
+        track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      }
+      deck.querySelector('.deck-prev').addEventListener('click', function () { go(cur() - 1); });
+      deck.querySelector('.deck-next').addEventListener('click', function () { go(cur() + 1); });
+      track.addEventListener('scroll', function () { count.textContent = pad2(cur() + 1); }, { passive: true });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+      });
+    });
+  }
+
   // 公開URLがある作品は、静止画ではなく公開中のサイトをそのまま埋め込む
   function liveView(w) {
     if (!w.url) return '';
-    var L = w.designPoints ? 'D' : 'C';
+    var L = secL(w, 'live');
 
     return '' +
       '<section class="full live">' +
@@ -368,7 +433,7 @@
 
   function fullView(w) {
     if (w.url || w.hideFull || (!w.pcFull && !w.spFull)) return '';
-    var L = w.designPoints ? 'D' : 'C';
+    var L = secL(w, 'full');
 
     var pc = w.pcFull
       ? '<figure>' +
@@ -400,7 +465,7 @@
   function updateView(w) {
     var u = w.update;
     if (!u) return '';
-    var L = w.designPoints ? 'E' : 'D';
+    var L = secL(w, 'update');
     return '' +
       '<section class="det-sec">' +
         '<div class="det-sec-head"><span>' + L + '</span><h2>その後のアップデート</h2></div>' +
@@ -423,7 +488,7 @@
 
     return '' +
       '<section class="det-sec">' +
-        '<div class="det-sec-head"><span>C</span><h2>設計のポイント</h2></div>' +
+        '<div class="det-sec-head"><span>' + secL(w, 'dp') + '</span><h2>設計のポイント</h2></div>' +
         '<div class="dp-grid">' +
           w.designPoints.map(function (p, i) {
             return '' +
@@ -542,6 +607,8 @@
 
       designPoints(w) +
 
+      slidesView(w) +
+
       (w.before && w.after ? '<section class="ba">' +
         '<figure>' +
           '<div class="blueprint frame">' + CORNERS +
@@ -568,6 +635,8 @@
         '<span>' + pad2(k + 1) + ' / ' + pad2(order.length) + '</span>' +
         '<a class="btn btn-secondary" href="work.html?w=' + next.slug + '">NEXT</a>' +
       '</nav>';
+
+    bindDeck();
   }
 
   /* ----------------------------------------------------------------
