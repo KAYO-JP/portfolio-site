@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Kayo Itakura</title>
 <meta name="description" content="板倉加代のポートフォリオ。Webサイト・LP・バナーのデザインと実装。">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About — Kayo Itakura">
+<meta property="og:description" content="板倉加代のポートフォリオ。Webサイト・LP・バナーのデザインと実装。">
+<meta property="og:image" content="https://kayo39.jp/portfolio/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d1f20">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +28,17 @@
     <nav>
       <a href="index.html">HOME</a>
       <a href="profile.html" aria-current="page">ABOUT</a>
-      <a href="work.html?w=01">WORK</a>
+      <div class="nav-sub">
+        <a href="works.html">WORK</a>
+        <div class="nav-menu">
+          <a href="works.html">すべて</a>
+          <a href="works.html?type=Web%E3%82%B5%E3%82%A4%E3%83%88">Webサイト</a>
+          <a href="works.html?type=LP">LP</a>
+          <a href="works.html?type=%E3%83%90%E3%83%8A%E3%83%BC">バナー</a>
+          <a href="works.html?type=POP">POP</a>
+          <a href="works.html?type=Graphic">Graphic</a>
+        </div>
+      </div>
     </nav>
   </div>
 
@@ -167,10 +183,10 @@
         <p>リンクを一覧で並べる代わりに、顔のパーツと小物を触ると反応する形に置き換えた実験です。どこが反応するか分からない状態を、あえて残しています。下の枠内でそのまま触れます。</p>
         <div class="blueprint play-frame">
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <iframe src="https://kayo39.jp/quadrat_mvp_8people/" title="QUADRAT MVP — 触って遊べるSNS導線" loading="lazy"></iframe>
+          <iframe src="works/quadrat_mvp_8people/" title="QUADRAT MVP — 触って遊べるSNS導線" loading="lazy"></iframe>
         </div>
         <div class="play-foot">
-          <a class="btn btn-secondary" href="https://kayo39.jp/quadrat_mvp_8people/" target="_blank" rel="noopener">別タブで開く</a>
+          <a class="btn btn-secondary" href="works/quadrat_mvp_8people/" target="_blank" rel="noopener">別タブで開く</a>
           <span>枠が表示されない場合はこちらから</span>
         </div>
       </div>
@@ -208,5 +224,6 @@
 </div>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

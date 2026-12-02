@@ -1,0 +1,169 @@
+:root{
+  --navy:#1B2A4A;--navy2:#5B6478;--orange:#F08A24;--tint:#FDEFD9;
+  --base:#F7F5F0;--surface:#fff;--line:#E3E1DB;
+  --wrap:1152px;--pad:clamp(20px,10vw,144px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--base);color:var(--navy);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.sp{display:none}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.narrow{width:min(860px,100% - 40px)}
+
+.notice{background:var(--navy);color:#fff;font-size:12px;text-align:center;padding:6px 12px;line-height:1.5}
+
+.hd{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:32px;height:68px}
+.logo img{height:32px;width:auto}
+.gnav{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+.gnav a{text-decoration:none;color:var(--navy2);transition:color .2s}
+.gnav a:hover{color:var(--navy)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:#fff;font:700 16px/1 "Zen Kaku Gothic New",sans-serif;text-decoration:none;padding:20px 32px;border:2px solid var(--orange);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:#fff;color:var(--orange)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.btn-sm{padding:12px 20px;font-size:14px}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+
+.eyebrow{font:500 13px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin:0 0 16px}
+h1,h2,h3{margin:0;line-height:1.4}
+h1{font-size:clamp(28px,3.4vw,48px);font-weight:700;line-height:1.3;letter-spacing:.01em}
+h2{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.4}
+h3{font-size:clamp(18px,1.8vw,24px);font-weight:700;line-height:1.5}
+
+.fv{padding:72px 0 96px;overflow:hidden}
+.fv-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.lead{font-size:18px;margin:28px 0 36px;max-width:34em}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.fv-points{list-style:none;display:flex;gap:16px 24px;padding:0;margin:40px 0 0;flex-wrap:wrap;font-size:14px;color:var(--navy2)}
+.fv-points li{padding-left:14px;border-left:3px solid var(--orange);line-height:1.5}
+.fv-points b{font:600 22px Jost,sans-serif;color:var(--navy);margin:0 2px}
+.fv-vis img{width:100%;filter:drop-shadow(0 24px 32px rgba(27,42,74,.14))}
+
+.sec{padding:120px 0}
+.sec-navy{background:var(--navy);color:#fff}
+.sec-tint{background:var(--tint)}
+.sec-lead{max-width:38em;margin:24px 0 0}
+.sec-navy .sec-lead{color:rgba(255,255,255,.86)}
+
+.flow{margin:56px 0 48px;background:var(--surface);border:1px solid var(--line);padding:clamp(12px,3vw,32px)}
+.flow figcaption{font-size:12px;color:var(--navy2);margin-top:12px;text-align:right}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);padding:24px 24px 32px}
+.card img{margin:0 0 20px;background:#fff}
+.card h3{margin-bottom:12px}
+.card p{margin:0;font-size:15px;color:var(--navy2)}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0;margin:56px 0 0;counter-reset:s}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);padding:32px 28px;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:10px;height:10px;border-top:2px solid var(--orange);border-right:2px solid var(--orange);transform:translateY(-50%) rotate(45deg)}
+.step-no{font:500 48px/1 Jost,sans-serif;color:var(--orange);display:block;margin-bottom:16px}
+.step h3{margin-bottom:10px}
+.step p{margin:0;font-size:15px;color:rgba(255,255,255,.85)}
+.result{margin-top:64px;padding-top:48px;border-top:1px solid rgba(255,255,255,.2);text-align:center}
+.result-num{font:500 28px Jost,"Zen Kaku Gothic New",sans-serif}
+.result-num span{font:500 clamp(64px,9vw,112px)/1 Jost,sans-serif}
+.result-num .o{color:var(--orange)}
+.result-num i{font-style:normal;margin:0 clamp(12px,3vw,32px);color:rgba(255,255,255,.6)}
+.result p{margin:8px 0 0}
+.result small{display:block;font-size:12px;color:rgba(255,255,255,.6)}
+
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin-top:88px}
+.feat-rev .feat-txt{order:2}
+.feat-no{display:block;font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;color:var(--orange);margin-bottom:14px;text-transform:uppercase}
+.feat-txt p{margin:16px 0 0;color:var(--navy2)}
+.feat-img img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+.team img{width:100%;margin-top:48px;aspect-ratio:16/9;object-fit:cover}
+.checks{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:12px}
+.checks li{background:var(--surface);padding:18px 24px 18px 56px;position:relative;border:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:24px;top:50%;width:14px;height:8px;border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:translateY(-70%) rotate(-45deg)}
+
+.flow-list{list-style:none;margin:48px 0 0;padding:0;counter-reset:f}
+.flow-list li{counter-increment:f;display:grid;grid-template-columns:72px 1fr;column-gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.flow-list li:last-child{border-bottom:1px solid var(--line)}
+.flow-list li::before{content:"0" counter(f);font:500 36px/1 Jost,sans-serif;color:var(--orange);grid-row:1/3}
+.flow-list b{font-size:20px}
+.flow-list span{color:var(--navy2)}
+
+.faq{margin-top:40px;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 56px 22px 24px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font:500 24px Jost,sans-serif;color:var(--orange)}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 24px 24px;color:var(--navy2)}
+
+.cta{text-align:center}
+.cta .sec-lead{margin-inline:auto}
+.form{display:grid;gap:20px;text-align:left;margin:48px auto 0;max-width:560px}
+.form label{display:grid;gap:8px;font-size:14px;font-weight:700}
+.form input{font:400 16px "Zen Kaku Gothic New",sans-serif;padding:14px 16px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.form input[aria-invalid="true"]{border-color:#C8372D;background:#fff6f5}
+.form .btn{margin-top:8px;padding:22px}
+.form-msg{margin:0;min-height:1.6em;font-size:14px;color:#fff}
+.form-msg.err{color:#ffb3ad}
+.small{font-size:12px;color:rgba(255,255,255,.7);margin-top:20px}
+
+.ft{background:#121c33;color:rgba(255,255,255,.75);padding:40px 0;font-size:13px}
+.ft-in{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ft-in img{height:28px;width:auto}
+.ft-in p{margin:0;flex:1;min-width:240px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+@media (max-width:900px){
+  .sp{display:inline}
+  .gnav{display:none}
+  .hd-in{justify-content:space-between}
+  .sec{padding:72px 0}
+  .fv{padding:40px 0 64px}
+  .fv-in,.feat{grid-template-columns:1fr;gap:32px}
+  .feat{margin-top:56px}
+  .feat-rev .feat-txt{order:0}
+  .cards3,.steps{grid-template-columns:1fr}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%) rotate(135deg)}
+  .lead{font-size:16px}
+  .btn{padding:18px 24px}
+  .cta-row .btn{flex:1 1 100%}
+  .fv-points{gap:16px 20px}
+  .flow-list li{grid-template-columns:56px 1fr}
+  .flow-list li::before{font-size:28px}
+}
+
+/* problem flow (HTML版) */
+.pf{background:var(--base);padding:clamp(20px,4vw,48px)}
+.pf-title{margin:0 0 clamp(20px,3vw,40px);text-align:center;font-weight:700;font-size:clamp(17px,2.4vw,30px);line-height:1.5}
+.pf-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(18px,2.6vw,30px)}
+.pf-steps li{position:relative;background:var(--surface);border:1px solid var(--line);padding:clamp(12px,1.6vw,22px) clamp(6px,1vw,12px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pf-steps li:not(:last-child)::after{content:"";position:absolute;right:calc(clamp(18px,2.6vw,30px) / -2 - 5px);top:50%;width:9px;height:9px;border-top:2px solid var(--navy);border-right:2px solid var(--navy);transform:translateY(-50%) rotate(45deg)}
+.pf-steps b{font-size:clamp(12px,1.3vw,16px);line-height:1.5}
+.pf-steps small{font-size:clamp(10px,1vw,13px);color:var(--navy2);line-height:1.5}
+.pf-ic{width:clamp(32px,4vw,52px);height:clamp(32px,4vw,52px);display:block;margin-bottom:4px}
+.pf-ic svg{width:100%;height:100%;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pf-ic .thin{stroke-width:2}
+.pf-ic .dot{fill:var(--navy);stroke:none}
+.pf-steps .is-hot{background:var(--orange);border-color:var(--orange);color:#fff}
+.pf-steps .is-hot small{color:#fff}
+.pf-steps .is-hot .pf-ic svg{stroke:var(--navy)}
+.pf-sum{margin:clamp(20px,3vw,40px) 0 0;text-align:center;font-weight:700;font-size:clamp(17px,2.4vw,30px);line-height:1.5}
+.pf-sum i{font-style:normal;margin:0 .3em;color:var(--navy2)}
+@media (max-width:900px){
+  .pf-steps{grid-template-columns:1fr;gap:22px}
+  .pf-steps li{flex-direction:row;text-align:left;gap:14px;padding:14px 16px;flex-wrap:wrap}
+  .pf-steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(135deg)}
+  .pf-ic{margin:0;flex:0 0 40px;width:40px;height:40px}
+  .pf-steps b{flex:1 1 calc(100% - 60px)}
+  .pf-steps small{flex:1 1 100%;padding-left:54px;margin-top:-6px}
+  .pf-steps small br{display:none}
+  .pf-sum{font-size:16px}
+}

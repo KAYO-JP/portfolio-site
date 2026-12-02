@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="いつもの日常に、そっと新しい景色を。">
+
+    <!-- ogp -->
+    <meta property="og:url" content="http://quadrat.co.jp">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="いつもの日常に、そっと新しい景色を。">
+    <meta property="og:description" content="アクリル絵の具、色鉛筆、クラフト紙などの素材の多様性を活かした表現の原画アートとアイパッドを使ったデジタルアート">
+    <meta property="og:site_name" content="quadrat">
+    <meta property="og:image" content="">
+    <!-- favicon apple-touch-icon -->
+    <link rel="icon" href="img/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon-180.png">
+    <title>QUADRAT｜HP</title>
+    <!-- Web Fonts（必要なウェイトだけに絞って軽量化） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&family=Montserrat:wght@700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- css -->
+    <link rel="stylesheet" href="css/destyle.css">
+    <link rel="stylesheet" href="css/style.css?v=20260909c">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+</head>
+
+<body>
+    <!-- ローディング画面 -->
+    <div id="loading" class="loading">
+        <div class="loading-content">
+            <img src="img/loading.gif" alt="Loading..." class="loading-gif">
+            <p class="loading-text">LOADING...</p>
+        </div>
+    </div>
+
+    <div class="page-container" id="home">
+        <!-- 画面全体にお花を舞わせるコンテナ -->
+        <div class="floating-flowers-container"></div>
+
+        <!-- 左側固定ナビゲーション -->
+        <nav class="side-nav">
+            <ul class="sampleList">
+                <li class="sampleItem"><a href="#home">HOME</a></li>
+
+                <li class="sampleItem has-child">
+                    <a href="https://kayo39.jp/quadrat-gallery/">ART WORK</a>
+                    <ul class="archiveList">
+                        <li><a href="https://kayo39.jp/quadrat-gallery/">Gallery</a></li>
+                        <li><a href="https://quakaca.thebase.in/" target="_blank">Archive</a></li>
+                    </ul>
+                </li>
+
+                <li class="sampleItem"><a href="#about">ABOUT</a></li>
+                <li class="sampleItem"><a href="profile.html">PROFILE</a></li>
+                <li class="sampleItem"><a href="#footer-contact">CONTACT</a></li>
+            </ul>
+            <div class="sns">
+                <a href="https://www.instagram.com/quadrattttt/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+                <a href="https://note.com/quadrat" target="_blank" rel="noopener noreferrer">NOTE</a>
+                <a href="https://www.youtube.com/@Qqqqqqqqq39" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+                <a href="https://x.com/Ooo__________qq" target="_blank" rel="noopener noreferrer">X</a>
+                <a href="https://suzuri.jp/QUADRAT?utm_source=others&utm_medium=social&utm_campaign=shop_share" target="_blank" rel="noopener noreferrer">SUZURI</a>
+            </div>
+            <!-- お花のON/OFFボタン -->
+            <div class="flower-toggle-wrap">
+                <button id="flowerToggleBtn" class="flower-toggle-btn" type="button">
+                    <span class="flower-icon"></span> FLOWER: <span class="status-text">ON</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- スマホ用ハンバーガーボタン -->
+        <div class="hamburger-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <!-- <section id="news">
+                <p class="news">
+                    <span class="textInner">2026.07.24 Open Website</span>
+                </p>
+            </section> -->
+            <!-- ヘッダー -->
+            <header class="header">
+                <h1 class="logo fv-logo-anim variable-title">QUADRAT</h1>
+                <div class="logo-sub">art gallery</div>
+                <div class="slider">
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books2.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books13.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books14.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books18.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books21.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books22.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books23.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books24.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books26.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books27.jpg"
+                                alt=""></a></div>
+                    <div><a href="https://kayo39.jp/quadrat-gallery/"><img src="img/frame-gaku_books/frame-gaku_books28.jpg"
+                                alt=""></a></div>
+
+                </div>
+            </header>
+
+
+
+            <!-- WORKセクション（QUADRAT ギャラリーを埋め込み） -->
+            <section id="work">
+                <h2 class="section-title fade-in">
+                    <a href="https://kayo39.jp/quadrat-gallery/" target="_blank" rel="noopener">ART WORK</a>
+                </h2>
+
+                <div class="gallery-embed fade-in">
+                    <iframe class="gallery-embed__frame"
+                        data-src="https://kayo39.jp/quadrat-gallery/"
+                        title="QUADRAT ギャラリー"
+                        loading="lazy"></iframe>
+                </div>
+
+                <a class="gallery-fullscreen-link" href="https://kayo39.jp/quadrat-gallery/" target="_blank"
+                    rel="noopener">
+                    <span class="only-desktop">全画面で見る</span>
+                    <span class="only-mobile">ギャラリーを見る</span>
+                    <span class="arw"></span>
+                </a>
+            </section>
+            <script>
+                // ギャラリーの埋め込みは画面幅769px以上のときだけ読み込む
+                // （スマホでは重い埋め込みを避け、下のリンクから開く）
+                (function () {
+                    var f = document.querySelector('.gallery-embed__frame');
+                    if (f && f.dataset.src && window.matchMedia('(min-width: 769px)').matches) {
+                        f.src = f.dataset.src;
+                    }
+                })();
+            </script>
+
+
+            <!-- ABOUTセクション（ギャラリー調のミニマル・エディトリアル） -->
+            <section class="about-section" id="about">
+                <div class="about-inner fade-in">
+                    <p class="about-eyebrow">About</p>
+                    <h2 class="about-lead">いつもの日常に、<br>そっと新しい景色を。</h2>
+
+                    <p class="about-body">
+                        QUADRATは、アクリル絵の具や色鉛筆、クラフト紙など、素材の多様性を活かした表現で、一点一点手描きで制作・販売しています。原画ならではの温もりと手のひらサイズのアートが、あなたの日常のひとコマにそっと彩りを添えます。
+                    </p>
+
+                    <figure class="about-plate">
+                        <img src="img/frame-natural/frame-natural_1080x1080-27.webp" alt="QUADRAT のミニポスター作品">
+                        <figcaption>Miniposter</figcaption>
+                    </figure>
+
+                    <ol class="about-notes">
+                        <li class="about-note">
+                            <span class="about-note__no">01</span>
+                            <div class="about-note__text">
+                                <h3 class="about-note__title">QUADRATの作品に込められた思い</h3>
+                                <p>誰もが気軽に手を取り、日々の空間へ飾れるポストカードサイズにこだわっています。親近感のあるデジタルアート制作も始めました。——小さいながらも感動体験をお届けしたいと考えています。ミニマルアートに惹かれる方や、世界に一つだけの作品を求めている方の特別な一品になれば幸いです。</p>
+                            </div>
+                        </li>
+                        <li class="about-note">
+                            <span class="about-note__no">02</span>
+                            <div class="about-note__text">
+                                <h3 class="about-note__title">制作へのアプローチ</h3>
+                                <p>硬いコンセプトに縛られることよりも、色彩の重なりや構図のバランスを「感覚」で捉え、自由に表現することを大切にしています。経験や記憶が、無意識のうちに作品の色使いや形、素材選びに溶け込み、独自の温かな世界観を形づくっています。</p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <a class="about-link" href="profile.html">
+                        <span>Profile</span>
+                        <span class="about-link__arw"></span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- PROFILEセクション -->
+            <section class="profile-section mask-profile-container" id="profile">
+                <div class="profile-content fade-in">
+                    <h2 class="section-title fade-in"><a href="profile.html">PROFILE</a></h2>
+
+                    <img src="img/q2.JPG" alt="プロフィール画像" class="profile-img">
+
+                    <div class="text-layer text-en">
+                        <p>
+                            <br>
+                            ブランドアパレルスタッフ、カナダトロント留学、古着ピッカー・バイヤーとしての経験を積んだ後、輸入雑貨代理店兼デザイン文具メーカーに勤務。その後IT業界へ転身する傍ら、アート制作活動を開始。2021年より《mini
+                            poster》制作を本格化させ、同年【QUADRAT】を設立しました。
+                        </p>
+                    </div>
+
+                    <!-- タイムライン風のNewsリスト -->
+                    <div class="news-list" id="news">
+                        <article class="news-item">
+                            <a href="https://note.com/quadrat/n/n12e411b996e5" class="news-link">
+                                <div class="news-info">
+                                    <time class="news-date" datetime="2026-07-19">2026.07.19</time>
+                                    <p class="news-text">高円寺にてPOPUP参加</p>
+                                </div>
+                                <span class="news-link-circle">
+                                    <span class="news-arrow-right"></span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <article class="news-item">
+                            <a href="https://note.com/quadrat/m/me78dc0d4d553" class="news-link" target="_blank"
+                                rel="noopener">
+                                <div class="news-info">
+                                    <time class="news-date" datetime="2026-03-01">2026.03.01</time>
+                                    <p class="news-text">Webサイト制作学習開始</p>
+                                </div>
+                                <span class="news-link-circle">
+                                    <span class="news-arrow-right"></span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <article class="news-item">
+                            <a href="https://note.com/quadrat/n/n40a73c15c537?magazine_key=maedec4a37c39"
+                                class="news-link" target="_blank" rel="noopener">
+                                <div class="news-info">
+                                    <time class="news-date" datetime="2024-01-01">2023.01.</time>
+                                    <p class="news-text">デジタルアート制作開始</p>
+                                </div>
+                                <span class="news-link-circle">
+                                    <span class="news-arrow-right"></span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <article class="news-item">
+                            <a href="https://note.com/quadrat/n/n4263aef5dce9?app_launch=false" class="news-link">
+                                <div class="news-info">
+                                    <time class="news-date" datetime="2023-11-01">2022.09.</time>
+                                    <p class="news-text">石川県の雑貨店”なんか”さんのWALL ART制作</p>
+                                </div>
+                                <span class="news-link-circle">
+                                    <span class="news-arrow-right"></span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <article class="news-item">
+                            <a href="https://note.com/quadrat/n/nb381475e1454?magazine_key=maedec4a37c39"
+                                class="news-link" target="_blank" rel="noopener">
+                                <div class="news-info">
+                                    <time class="news-date" datetime="2021-10-01">2021.10.</time>
+                                    <p class="news-text">QUADRAT 設立</p>
+                                </div>
+                                <span class="news-link-circle">
+                                    <span class="news-arrow-right"></span>
+                                </span>
+                            </a>
+                        </article>
+                    </div>
+
+                    <!-- ページ移動ボタン -->
+                    <div class="page-navigation-section">
+                        <div class="page-navigation-container">
+                            <a href="profile.html" class="page-nav-btn">
+                                <span class="page-nav-text">Learn More</span>
+                                <span class="nav-circle-wrap">
+                                    <span class="nav-arrow-right"></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACTセクション（ギャラリー調のミニマル） -->
+            <section class="contact-section" id="contact">
+                <div class="contact-inner fade-in">
+                    <p class="contact-eyebrow">Contact</p>
+                    <h2 class="contact-heading">お問い合わせ</h2>
+                    <p class="contact-lead">
+                        POP UPのご案内や、ポストカードの販売・貸し出しなど、いつでもご相談ください。
+                    </p>
+                    <a class="contact-link" href="https://ig.me/m/quadrattttt" target="_blank"
+                        rel="noopener noreferrer">
+                        <span>Instagram</span>
+                        <span class="contact-link__arw"></span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer fade-in" id="footer-contact">
+            <div class="footer-content">
+                <a href="#">
+                    <div class="footer-logo">QUADRAT</div>
+                </a>
+                <div class="footer-sub">art gallery</div>
+
+                <div class="footer-sns">
+                    <a href="https://www.instagram.com/quadrattttt/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+                    <a href="https://note.com/quadrat" target="_blank" rel="noopener noreferrer">NOTE</a>
+                    <a href="https://www.youtube.com/@Qqqqqqqqq39" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+                    <a href="https://x.com/Ooo__________qq" target="_blank" rel="noopener noreferrer">X</a>
+                    <a href="https://suzuri.jp/QUADRAT?utm_source=others&utm_medium=social&utm_campaign=shop_share" target="_blank" rel="noopener noreferrer">SUZURI</a>
+                </div>
+
+                <p class="copyright">&copy; 2026 QUADRAT All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JSファイルの読み込み -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="js/main.js?v=20260909c"></script>
+
+    <!-- モーダルウィンドウ用のHTML -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImg" alt="Expanded Art">
+    </div>
+
+    <!-- トップに戻るボタン -->
+    <a href="#" id="page-top" class="page-top-btn" aria-label="トップに戻る">
+        <span class="page-top-arrow"></span>
+        <span class="page-top-text">TOP</span>
+    </a>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const artWorkItem = document.querySelector('.side-nav .sampleItem.has-child');
+            if (artWorkItem) {
+                const link = artWorkItem.querySelector('a');
+
+                link.addEventListener('click', function (e) {
+                    // 例：画面幅が 768px より広い（PCサイズ）のときだけ開閉＆リンク停止をする
+                    if (window.innerWidth > 768) {
+                        e.preventDefault();
+                        artWorkItem.classList.toggle('is-open');
+                    }
+                    // スマホサイズ（768px以下）のときは、e.preventDefault() が発動しないため、
+                    // 通常通り ART WORK のリンク先（ギャラリー）へ移動します
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

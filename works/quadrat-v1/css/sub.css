@@ -1,0 +1,119 @@
+@charset "UTF-8";
+
+/* サブページの共通レイアウト調整 */
+.sub-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: left;
+}
+
+.sub-profile {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+    .sub-section,
+    .sub-profile {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+}
+
+.sticky-filter-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 90;    
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 15px 0;
+    margin-bottom: 30px;
+}
+/* ダークモードや背景色に合わせる場合の調整用（必要に応じて） */
+body.dark-mode .sticky-filter-wrapper {
+    background: rgba(18, 18, 18, 0.9);
+}
+
+/* --- モーダル内の画像送りボタン（‹ ›） --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none; /* JSでflexやblockに切り替え */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.is-active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.modal-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: var(--color-on-dark);
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.modal-prev,
+.modal-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(var(--c-white-rgb), 0.2);
+    color: var(--color-on-dark);
+    border: none;
+    font-size: 30px;
+    padding: 15px 20px;
+    cursor: pointer;
+    z-index: 1001;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.modal-prev:hover,
+.modal-next:hover {
+    background: rgba(var(--c-white-rgb), 0.5);
+}
+
+.modal-prev {
+    left: 30px;
+}
+
+.modal-next {
+    right: 30px;
+}
+
+/* MOREボタンのスタイル */
+/* TODO(色): #333 / #666 はブランドパレット外のグレー。③のパレット差し替え時に
+   --color-fill-dark 等へ寄せるか、この配色のままにするか要検討 */
+.more-btn {
+    background: #333;
+    color: var(--color-on-dark);
+    border: none;
+    padding: 12px 40px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.3s;
+}
+
+.more-btn:hover {
+    background: #666;
+}

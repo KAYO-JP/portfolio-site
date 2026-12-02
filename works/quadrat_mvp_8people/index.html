@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>QUADRAT｜mvp</title>
+  <!-- favicon apple-touch-icon -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="stage-wrap">
+    <div id="stage">
+      <video id="video-a" class="bg-video active" muted loop playsinline autoplay disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1"></video>
+      <video id="video-b" class="bg-video" muted loop playsinline disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1"></video>
+
+      <div id="logo">
+        <div class="logo-main">QUADRAT</div>
+        <div class="logo-sub">Art Gallery</div>
+      </div>
+
+      <div class="part" id="eyes" data-link="../../../gallery/" data-label="GALLERY">
+        <img class="eyeL_open" src="assets/eyes_open.png" alt="left eye">
+        <img class="eyeR_open" src="assets/eyes_open.png" alt="right eye">
+        <img class="eyeL_closed" src="assets/eyes_closed_single.png" alt="left eye closed">
+        <img class="eyeR_closed" src="assets/eyes_closed_single.png" alt="right eye closed">
+      </div>
+
+      <div class="part" id="nose">
+        <img class="state-normal" src="assets/nose.png" alt="nose">
+      </div>
+
+      <div class="part" id="mouth" data-link="../../../quadrat/" data-label="ABOUT">
+        <img class="state-normal" src="assets/mouth_closed.png" alt="mouth closed">
+        <img class="state-hover" src="assets/mouth_open.png" alt="mouth open - about">
+      </div>
+
+      <div class="part" id="camera" data-link="https://www.instagram.com/quadrattttt/" data-label="INSTAGRAM"
+        data-external="1">
+        <img class="state-normal" src="assets/camera.png" alt="camera">
+        <img class="state-hover" src="assets/camera_open.png" alt="camera flash - instagram">
+      </div>
+
+      <div class="part" id="phone" data-link="https://x.com/Ooo__________qq" data-label="X" data-external="1">
+        <img class="state-normal" src="assets/phone_black.png" alt="phone black">
+        <img class="state-hover" src="assets/phone_white.png" alt="phone white - x">
+      </div>
+
+      <div class="part" id="note" data-link="https://note.com/quadrat" data-label="NOTE" data-external="1">
+        <img class="state-normal" src="assets/note_closed.png" alt="note closed">
+        <img class="state-hover" src="assets/note_open.png" alt="note open">
+      </div>
+
+      <div class="part" id="headphones" data-link="https://www.youtube.com/@Qqqqqqqqq39" data-label="MUSIC"
+        data-external="1">
+        <img class="state-normal" src="assets/headphones.png" alt="headphones">
+        <img class="state-hover" src="assets/headphones_onpu.png" alt="headphones - music">
+      </div>
+
+      <div id="bubble">
+        <img src="assets/hukidasi.png" alt="speech bubble">
+        <div id="bubble-text">
+          <div id="bubble-text-inner">Try touching<br>the face<br>and<br>the little items!</div>
+        </div>
+      </div>
+
+      <div id="progress">
+        <span class="dot" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot"
+          data-i="2"></span><span class="dot" data-i="3"></span><span class="dot" data-i="4"></span><span class="dot"
+          data-i="5"></span><span class="dot" data-i="6"></span><span class="dot" data-i="7"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

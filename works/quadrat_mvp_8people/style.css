@@ -1,0 +1,145 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  width:100%; height:100%;
+  background:#111;
+  overflow:hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  -webkit-tap-highlight-color: transparent;
+}
+#stage-wrap {
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:#0c0c0c;
+}
+#stage {
+  position:relative;
+  width:100vw; height:56.25vw;
+  max-height:100vh; max-width:177.78vh;
+  background:#000;
+  overflow:hidden;
+}
+.bg-video {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+  opacity:0;
+  transition:opacity 0.9s ease;
+  pointer-events:none;
+}
+.bg-video.active { opacity:1; }
+
+/* Kill the native "tap to play" overlay some mobile browsers draw on top
+   of autoplay-blocked video (e.g. iOS Low Power Mode) — it was eating
+   taps meant for the hotspots underneath. */
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-start-playback-button,
+.bg-video::-webkit-media-controls-play-button {
+  display:none !important;
+  -webkit-appearance:none !important;
+  pointer-events:none !important;
+}
+.part {
+  position:absolute;
+  cursor:pointer;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+.part img {
+  width:100%; height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  display:block;
+  position:absolute; inset:0;
+}
+.state-hover { opacity:0; transition:opacity .18s ease; }
+.state-normal { opacity:1; transition:opacity .18s ease; }
+.part.is-active .state-normal { opacity:0; }
+.part.is-active .state-hover { opacity:1; }
+
+#logo {
+  position:absolute;
+  top:4%;
+  right:4%;
+  z-index:20;
+  text-align:right;
+  font-family: 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  color:#fff;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+  pointer-events:none;
+}
+#logo .logo-main {
+  font-size: clamp(20px, 2.6vw, 42px);
+  font-weight:600;
+  letter-spacing:0.08em;
+  line-height:1;
+}
+#logo .logo-sub {
+  margin-top:0.35em;
+  font-size: clamp(10px, 1vw, 16px);
+  font-weight:400;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+#headphones { left:28.490%; top:1.852%; width:56.403%; height:100.271%; z-index:1; transform:rotate(-0.16deg); }
+#eyes { left:48.385%; top:44.907%; width:19.010%; height:14.907%; z-index:3; }
+.eyeL_open, .eyeR_open { position:absolute; top:0; }
+#eyes .eyeL_open { left:0.000%; width:44.110%; height:100%; }
+#eyes .eyeR_open { left:55.890%; width:44.110%; height:100%; }
+.eyeL_closed, .eyeR_closed { position:absolute; top:0; opacity:0; transition:opacity .18s ease; }
+#eyes .eyeL_closed { left:0.000%; width:44.110%; height:100%; }
+#eyes .eyeR_closed { left:55.890%; width:44.110%; height:100%; }
+#eyes.is-active .eyeL_open, #eyes.is-active .eyeR_open { opacity:0; }
+#eyes.is-active .eyeL_closed, #eyes.is-active .eyeR_closed { opacity:1; }
+
+#nose { left:52.604%; top:47.315%; width:14.062%; height:25.000%; z-index:2; cursor:default; }
+#mouth { left:52.656%; top:64.815%; width:14.010%; height:24.907%; z-index:3; }
+#camera { left:4.062%; top:5.370%; width:15.885%; height:28.241%; z-index:2; }
+#phone { left:19.948%; top:8.333%; width:10.729%; height:19.074%; z-index:2; }
+#note { left:78.229%; top:59.259%; width:20.312%; height:36.111%; z-index:2; }
+
+#bubble {
+  position:absolute;
+  left:2.2vw;
+  bottom:3.5vh;
+  width:28.35vw;
+  aspect-ratio:1/1;
+  z-index:20;
+}
+#bubble img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+#bubble-text {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  padding: 10% 14% 22% 14%;
+  font-family: 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-size: clamp(14px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing:0.03em;
+  color:#222;
+  line-height:1.3;
+}
+#bubble-text-inner { position:relative; left:0; top:6px; }
+
+#progress {
+  position:absolute;
+  right:4%;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+#progress .dot {
+  width:6px; height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.35);
+  transition:background .25s ease, transform .25s ease;
+}
+#progress .dot.on {
+  background:#fff;
+  transform:scale(1.4);
+}

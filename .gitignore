@@ -1,26 +1,23 @@
-# --- Mac / エディタ ---
+# Mac / エディタ
 .DS_Store
 **/.DS_Store
 .vscode/
-.idea/
 .claude/
-*.swp
-*~
 
-# --- 機密・認証情報 ---
+# 手動バックアップ（履歴はGitで管理するので不要）
+*.bak
+*.bak-*
+*.bak.*
+*.before-*
+
+# 機密・原本
 .env
 .env.*
-wp-config.php
 *.sql
-*.pem
-*.key
-
-# --- デザイン原本・大容量ファイル ---
 *.psd
 *.ai
-*.fig
 *.zip
 
-# --- ビルド・依存 ---
-node_modules/
-_site/
+# 公開リポジトリに入れない（クライアント案件・スクール素材）
+works/unboundBeautySalon/
+works/sugutabe/

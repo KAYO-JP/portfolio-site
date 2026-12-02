@@ -1,5 +1,12 @@
+// ■ 作品データ（ここ1か所だけ直せばOK）
+//   ・type（種別）= Webサイト / LP / バナー / POP / Graphic　status（区分）= クライアントワーク / 課題・トレース / 架空 / QUADRAT
+//     この2つが、一覧のフィルタとタグのリンクになる（綴りを変えると絞り込めなくなるので注意）
+//   ・配列の並び = サイト上の並び順（一覧 / 詳細の番号 / BACK・NEXT すべてこの順）
+//   ・slug = URL（work.html?w=slug）。並びを変えてもURLは変わらない
+//   ・一覧に出す代表作は featured: true。それ以外は status（区分）でグループ分け
+//   ・作品を足すときは、WORKS に1件追加（slug を必ず付ける）
 const WORKS = [
-  { num: '01', thumb: 'assets/pf-alt-01.webp', hero: 'assets/pf-hero-01.webp', before: 'assets/pf-b-01.webp', after: 'assets/pf-a-01.webp', pcFull: 'assets/topPage.png', goal: "新規顧客の獲得", points: ["CTAを大きく取り、コントラストを最も強くして予約への迷いをなくした","「Unbound＝解放」を細い線とわずかに歪んだ円で表現し、FVで世界観を伝えた","悩みへの共感から予約までを段階的に並べ、不安を解消してから行動を促した"], url: 'https://kayo39.jp/unboundBeautySalon/index.html', title: 'Unbound Beauty Salon', t1: 'Webサイト', t2: 'クライアントワーク', t3: 'デザイン・コーディング',
+  { slug: 'unbound-beauty-salon', type: 'Webサイト', status: 'クライアントワーク', featured: true, summary: '新規顧客の獲得', thumb: 'assets/pf-alt-01.webp', hero: 'assets/pf-hero-01.webp', before: 'assets/pf-b-01.webp', after: 'assets/pf-a-01.webp', pcFull: 'assets/topPage.webp', goal: "新規顧客の獲得", points: ["CTAを大きく取り、コントラストを最も強くして予約への迷いをなくした","「Unbound＝解放」を細い線とわずかに歪んだ円で表現し、FVで世界観を伝えた","悩みへの共感から予約までを段階的に並べ、不安を解消してから行動を促した"], url: 'works/unboundBeautySalon/index.html', title: 'Unbound Beauty Salon', t1: 'Webサイト', t2: 'クライアントワーク', t3: 'デザイン・コーディング',
     lede: 'デジタルハリウッドSTUDIO by LIGの卒業制作として取り組んだクライアントワーク。認知度の低い専門サービスの価値を、ファーストビューで伝えきることに向き合いました。',
     leadIssue: '「デンタルエステ」という言葉自体に馴染みがなく、価値が一瞬で伝わらないと離脱してしまう。',
     subIssue: 'デジタルハリウッドSTUDIO by LIGの卒業制作として取り組んだクライアントワーク。世間での認知度がまだ低い専門サービス（デンタルエステ／口腔内マッサージ）の価値と魅力をユーザーにわかりやすく伝え、安心感を与える洗練された世界観を構築することを学習課題に設定した。認知の壁をどう突破するかが焦点だった。',
@@ -15,23 +22,7 @@ const WORKS = [
     subTerm: '調査・設計 8/3〜8/10、デザイン 8/10〜8/20、コーディング 8/20〜9/26',
     beforeLabel: 'BEFORE', beforeNote: 'サロンの雰囲気を全面に出したFV', afterLabel: 'AFTER', afterNote: 'Unbound（解放）をさらに意識したFVに変更' },
 
-  { num: '02', thumb: 'assets/pf-alt-02.webp', hero: 'assets/pf-hero-02.webp', before: 'assets/pf-b-02.webp', after: 'assets/pf-a-02.webp', goal: "アートブランドそのものの表現", points: ["作品が主役になるよう余白を最優先し、装飾を削って整然としたグリッドに寄せた","額縁ごと作品を並べ、クリックで全画面表示に切り替える鑑賞体験をつくった","カラーパレットを3回組み替え、硬質さと温かみの中間に着地させた"], title: 'QUADRAT art gallery', url: 'https://kayo39.jp/quadrat/', video: 'assets/quadrat.mp4', pcFull: 'assets/quadrat_full.png', t1: 'ギャラリーサイト', t2: '自主制作', t3: 'デザイン・コーディング',
-    lede: '自身のアートブランドのギャラリーサイト。ムードボードから実装まで、設計の全工程を1人で担当しました。',
-    leadIssue: '4ヶ月の学習成果を、オリジナル制作を通じて実践検証したいと考えた。',
-    subIssue: '感覚的なアート表現を、デザインという視点で論理的に整理し、他者に伝えられる形に変換したいという個人的な転換点でもあった。ワイヤーフレームより先にムードボード作りから着手し、言葉にしきれなかった視覚的方向性を可視化してから構造に落とし込んだ。',
-    leadGoal: '設計から実装までを一気通貫で行い、ブランド表現そのものとしてサイトを完成させること。',
-    subGoal: 'HOME / ART WORK / ABOUT / PROFILE / NEWS / CONTACT というシンプルな骨組みのもと、主役であるアート作品の存在感が一番引き立つ空間設計を最優先した。',
-    leadTarget: 'ものづくりやデザインに向き合う人。',
-    subTarget: '完成形だけでなく、思考プロセスや試行錯誤そのものを共有し、ヒントや共感を届けたいと設定した。',
-    leadDesign: 'ミニマリズム × バウハウスの機能美 × ワンラインアートの思想。',
-    subDesign: '過剰な装飾を排した整然としたグリッド感と、作品と文字が「呼吸する」余白設計を意識した。当初は硬質でスタイリッシュな方向を目指していたが、CSS・アニメーションの試行錯誤の中で温かみや遊び心が加わり、想定よりやわらかい着地に。カラーパレットも3回ほど試行してようやく現在の配色に到達した。',
-    tools: 'Figma / Claude Code',
-    subTools: 'ディレクション・情報設計・ビジュアルデザイン・フロントエンド実装のすべてを1人で担当。AIを壁打ち相手にしながら、レンズ風メニューアニメーションや紙芝居風のABOUTセクションなど、それまで習得した範囲を超えたCSS / jQueryにも挑戦した。',
-    term: '約1週間（2026年7月26日〜8月3日）',
-    subTerm: '構想は7月頭から。ムードボード制作、情報設計、ビジュアルデザイン、実装まで一貫して1人で完走した。',
-    beforeLabel: 'BEFORE', beforeNote: 'ミニマルを意識した初期のカラーパレット案', afterLabel: 'AFTER', afterNote: 'レンズ風メニューと余白設計に着地した最終形' },
-
-  { num: '03', thumb: 'assets/pf-alt-03.webp', hero: 'assets/pf-hero-03.webp', before: 'assets/pf-b-03.webp', after: 'assets/pf-a-03.webp', goal: "お試し購入への遷移率向上", points: ["スマホファーストで設計し、スクロールだけで理解から申込まで完結させた","CTAのオレンジを全編で一貫させ、行動の起点を一目で分かるようにした","丸ゴシックと明るいベージュで、清潔感と親しみやすさを両立させた"], title: '食材定期便LP', url: 'https://kayo39.jp/sugutabe/', video: 'assets/sugutabe.mp4', pcFull: 'assets/sugutabe_pc-full.png', spFull: 'assets/sugutabe_sp-full.png', t1: 'LP', t2: '課題制作', t3: 'デザイン・コーディング',
+  { slug: 'food-subscription-lp', type: 'LP', status: '課題・トレース', featured: true, summary: 'お試し購入への遷移率向上', thumb: 'assets/pf-alt-03.webp', hero: 'assets/pf-hero-03.webp', before: 'assets/pf-b-03.webp', after: 'assets/pf-a-03.webp', goal: "お試し購入への遷移率向上", points: ["スマホファーストで設計し、スクロールだけで理解から申込まで完結させた","CTAのオレンジを全編で一貫させ、行動の起点を一目で分かるようにした","丸ゴシックと明るいベージュで、清潔感と親しみやすさを両立させた"], title: '食材定期便LP', url: 'works/sugutabe/', video: 'assets/sugutabe.mp4', pcFull: 'assets/sugutabe_pc-full.webp', spFull: 'assets/sugutabe_sp-full.webp', t1: 'LP', t2: '課題・トレース', t3: 'デザイン・コーディング',
     lede: 'ヒアリングシートを起点に、相反する2つの要素を両立させた広告用LP。',
     leadIssue: '広告運用のためのLP制作。リスティング広告から「お試し購入」への導線強化が目的だった。',
     subIssue: '架空クライアントを想定した課題だが、あらかじめヒアリングシートが用意されており、「自分がいいと思うサイト」ではなく「相手が必要としているものを紐解く」ことが求められる、より実務に近い制作条件だった。',
@@ -47,7 +38,52 @@ const WORKS = [
     subTerm: '設計・デザイン 7/1〜7/10、コーディング 7/10〜7/25',
     beforeLabel: 'BEFORE', beforeNote: '初期案。暗めのアースカラーで検証したバージョン', afterLabel: 'AFTER', afterNote: '視認性と親しみやすさを高めた最終配色' },
 
-  { num: '04', thumb: 'assets/pf-alt-04.webp', hero: 'assets/pf-hero-04.webp', before: 'assets/pf-b-04.webp', after: 'assets/pf-a-04.webp', goal: "来院への心理的ハードルを下げる", points: ["治療目的と美容目的で入口を分け、それぞれの不安に先に答える構成にした","費用と施術内容を早い段階に置き、検索時の不安を残さないようにした","オフホワイトとベージュ・ゴールドで、医療機関特有の冷たさを緩和した"], title: '歯科医院Webサイト', pcFull: 'assets/dentalPcFull.png', t1: 'Webサイト', t2: '課題制作', t3: 'リサーチ・情報設計・デザイン',
+  { slug: 'tessera-lp', type: 'LP', status: '架空', featured: true, summary: '資料請求につなげること', thumb: 'assets/tessera-lp-thumb.webp', hero: 'assets/tessera-lp-hero.webp', before: 'assets/tessera-lp-before.webp', after: 'assets/tessera-lp-after.webp', url: 'works/tessera-lp/', pcFull: 'assets/tessera-lp_pc-full.webp', spFull: 'assets/tessera-lp_sp-full.webp', title: 'Tessera サービスLP', t1: 'LP', t2: '架空', t3: '情報設計・デザイン・コーディング',
+    notice: 'Tesseraは架空のSaaS企業です。ポートフォリオ用の自主制作として、サービス紹介LPを設計しました。写真はAI（Gemini）で生成、ロゴはAI（Claude）がFigmaで作成したものを使用しています。',
+    goal: '資料請求につなげること',
+    points: ['「困りごと → 仕組み → 機能 → 導入の流れ」と、読み進めるだけでうなずける順番に並べた', '塗りのオレンジは、資料請求のボタンだけ。どこにいても、押す場所がそっと伝わるようにした', '「入力 8分 → 0分」を大きな数字で見せて、価値が一瞬で届くようにした'],
+    lede: '通話が終わったとき、SFAの入力も終わっている。電話の向こうの人と話す時間を、そっと取り戻すためのLP。',
+    leadIssue: '架電のたびに、メモとSFAの入力が待っている。話す時間と、入力する時間が、同じくらいになってしまう。',
+    subIssue: 'インサイドセールスは、1日に何件も電話をかける。成果に直結しない入力に時間が流れていくと、会話が浅くなり、SFAのデータの質もばらついてしまう。この「あるある」にうなずいてもらうところから始めた。',
+    leadGoal: '見終わった人に、資料を請求してもらう。',
+    subGoal: '困りごとへの共感、解決の仕組み、機能、導入の流れ、よくある質問。不安を1つずつほどいて、最後にフォームへたどり着ける順番にした。',
+    leadTarget: 'インサイドセールスのマネージャーと、担当者。',
+    subTarget: '自分もインサイドセールスとして、架電とSFA入力を毎日していた。「通話のあとの入力が重い」という現場の実感を、課題の出発点にした。',
+    leadDesign: 'ネイビーとオレンジ。製品の画面を主役に、静かに「サービスを紹介する」トーンにした。',
+    subDesign: '色と文字の基準はデザイントークンにまとめ（ネイビー #1B2A4A、オレンジ #F08A24、和文 Zen Kaku Gothic New、英数字 Jost）、HTML/CSSで実装した。画像は軽くして、動きは「動きを減らす」設定の人には出さない。',
+    tools: 'HTML / CSS / JavaScript（静的サイト）',
+    subTools: '担当範囲は、情報設計・デザイン・コーディング・サーバーへの公開。',
+    term: '2026年10月〜11月',
+    subTerm: '素材・トークン作成 10月、コーディング・公開 11月',
+    beforeLabel: '課題の整理', beforeNote: '「話す時間と入力する時間がほぼ同じ」という現状を図にした', afterLabel: 'ファーストビュー', afterNote: '一言と製品の画面。押してほしいボタンは1つだけ' },
+
+  { slug: 'tessera-recruit', type: 'Webサイト', status: '架空', featured: true, summary: '見終わった人に、応募してもらうこと', thumb: 'assets/pf-alt-ts.webp', hero: 'assets/pf-hero-ts.webp', before: 'assets/pf-b-ts.webp', after: 'assets/pf-a-ts.webp', url: 'https://kayo39.jp/tessera/', title: 'Tessera 採用サイト', t1: 'Webサイト', t2: '架空', t3: '情報設計・デザイン・コーディング',
+    notice: 'Tesseraは架空のSaaS企業です。ポートフォリオ用の自主制作として、採用サイトを設計しました。写真はAI（Gemini）で生成、ロゴはAI（Claude）がFigmaで作成したものを使用しています。',
+    pcFull: 'assets/tessera-top-full-pc.png', spFull: 'assets/tessera-top-full-sp.png',
+    goal: '見終わった人に、応募してもらうこと',
+    points: ['塗りのオレンジは応募につながるボタンだけ。1画面で、いちばん押してほしい場所がわかる', 'トップ → 職種カード → 職種詳細 → エントリー。どのページからでも2クリック以内で応募へ', 'ページを増やしても崩れない作り。スクロールの動きも数字のカウントアップも、設定なしで効く'],
+    lede: '入力の時間を、会話の時間に。見終わったあと、応募したくなる順番を設計した採用サイト。',
+    leadIssue: '同じ会社でも、「売るサイト」と「採るサイト」では目的が違う。',
+    subIssue: '架空企業Tesseraのサービスは、別のLPで紹介している。LPはサービスを売るためのもの、採用サイトは人を採るためのもの。同じ会社の素材を使いながら、目的に合わせて設計を変えた。',
+    leadGoal: 'サイトを見終わった人に、応募してもらう。',
+    subGoal: 'その途中で「どんな製品の会社なんだろう」と興味を持ってもらうこと。製品の紹介は、応募の気持ちを後押しする位置に置いた。',
+    leadTarget: '転職を考えていて、会社のことを順番に知りたい人。',
+    subTarget: 'いま自分も転職活動をしていて、「まず会社を知る → 何を売っているか → どんな環境で働けるか → どの職種が空いているか」の順で読める企業サイトがわかりやすかった。その順番を参考にした。企業ページにあるとすごく参考になる「数字で見る」も入れている。',
+    leadDesign: 'ネイビーとオレンジに、やわらかい余白。表と3カラムが続く単調さを、CSSでほぐした。',
+    subDesign: '既存のテーマだけでは欲しいデザインにならなかった。柔らかい雰囲気にしたかったが、表や3つ並びのカラムが続いて見ていて楽しくない箇所があったので、子テーマにCSSを入れて作り込んだ。ローディングは、ロゴと同じ5枚のタイルがめくれて「T」になる演出。FVの写真はCSSだけでフェードさせ、「動きを減らす」設定の人には動かさない。',
+    tools: 'WordPress（Lightning 子テーマ）/ HTML・CSS / JavaScript / Contact Form 7',
+    subTools: '担当範囲は、情報設計・デザイン・コーディング・サーバーへの公開。',
+    term: '3日',
+    subTerm: '全10ページ（トップ、会社概要、働く環境、募集職種、職種詳細3、選考フロー、エントリー、プライバシーポリシー）',
+    designPoints: [
+      { h: 'ボタンの使い分け', t: '塗り（オレンジ）は応募につながるものだけ。それ以外は輪郭だけにして、1画面でどれを一番押してほしいかがわかるようにした。', img: 'assets/tessera-position.png' },
+      { h: '応募までの導線', t: 'トップ → 職種カード → 職種の詳細 → エントリー。どこからでも2クリック以内。全ページのフッターの上に、応募の帯を置いた。', img: 'assets/tessera-jobs.png' },
+      { h: 'トップは各ページの「予告編」', t: '1セクションを「見出し1つ＋一言＋中身1組＋リンク1つ」にそろえた。気になったところから、詳しいページへ進める。', img: 'assets/tessera-top-full-pc.png' },
+      { h: '選考フローをタイムラインに', t: '選考は緊張や考えることが多くなりがち。一つ一つクリアしていくゲームのような感覚で楽しんでほしくて、ステップを順に並べた。', img: 'assets/tessera-flow-timeline.png' }
+    ],
+    beforeLabel: 'サービスLP', beforeNote: '同じ会社のサービスLP。製品の画面を主役に「サービスを売る」', afterLabel: '採用サイト', afterNote: '働く人の写真を主役に「人を採る」。塗りのボタンは応募だけ' },
+
+  { slug: 'dental-clinic', type: 'Webサイト', status: '課題・トレース', featured: false, summary: '来院への心理的ハードルを下げる', thumb: 'assets/pf-alt-04.webp', hero: 'assets/pf-hero-04.webp', before: 'assets/pf-b-04.webp', after: 'assets/pf-a-04.webp', goal: "来院への心理的ハードルを下げる", points: ["治療目的と美容目的で入口を分け、それぞれの不安に先に答える構成にした","費用と施術内容を早い段階に置き、検索時の不安を残さないようにした","オフホワイトとベージュ・ゴールドで、医療機関特有の冷たさを緩和した"], title: '歯科医院Webサイト', pcFull: 'assets/dentalPcFull.webp', t1: 'Webサイト', t2: '課題・トレース', t3: 'リサーチ・情報設計・デザイン',
     lede: '来院をためらうユーザーの心理的ハードルを下げる。競合分析から情報設計、デザインまでを担当しました。',
     leadIssue: '審美歯科に興味はあるが、敷居の高さを感じて来院をためらうユーザーの心理的ハードルを下げること。',
     subIssue: '一般歯科・審美歯科を併設する総合歯科医院のWebサイトを想定。情報が多くなりがちでユーザーが迷子になる点、CV導線が弱く閲覧だけで離脱してしまう点の2つが具体的な課題だった。',
@@ -63,7 +99,7 @@ const WORKS = [
     subTerm: '調査 5/3〜5/4、設計 5/5〜5/8、デザイン 5/9〜5/12',
     beforeLabel: 'BEFORE', beforeNote: '明朝体で検討していた初期案', afterLabel: 'AFTER', afterNote: 'ゴシック体に変更し、余白と数字のあしらいを整えた最終案。CVR向上を狙ったヘッダーメニューに変更' },
 
-  { num: '05', thumb: 'assets/pf-alt-05.webp', hero: 'assets/pf-hero-05.webp', before: 'assets/pf-b-05.webp', after: 'assets/pf-a-05.webp', goal: "CV前の離脱要因の軽減", points: ["情報の順番は変えず、配色だけを落ち着いたトーンに再構築した","セクションの区切りを色から薄いラインに変え、スクロールを止めない設計にした","CTAに最も強いコントラストを与え、視線を行動へ集中させた"], title: '動画学習スクールLP', pcFull: 'assets/dougPcFull.png', t1: 'LP', t2: '課題制作', t3: 'リサーチ・情報設計・デザイン',
+  { slug: 'school-lp', type: 'LP', status: '課題・トレース', featured: false, summary: 'CV前の離脱要因の軽減', thumb: 'assets/pf-alt-05.webp', hero: 'assets/pf-hero-05.webp', before: 'assets/pf-b-05.webp', after: 'assets/pf-a-05.webp', goal: "CV前の離脱要因の軽減", points: ["情報の順番は変えず、配色だけを落ち着いたトーンに再構築した","セクションの区切りを色から薄いラインに変え、スクロールを止めない設計にした","CTAに最も強いコントラストを与え、視線を行動へ集中させた"], title: '動画学習スクールLP', pcFull: 'assets/dougPcFull.webp', t1: 'LP', t2: '課題・トレース', t3: 'リサーチ・情報設計・デザイン',
     lede: '既存LPのトーンを再構築した課題。CV前の心理的ハードルを、配色と区切り方の設計で軽減しました。',
     leadIssue: '元のLPのポップな配色が、高単価スクールを検討する層には「軽さ」として伝わってしまう。',
     subIssue: '既存の動画学習スクールLPをお題にした、課題としてのトーン再構築。親しみやすさの反面、信頼性の低さがCV前の心理的ハードルになっている可能性があった。参考にした2つのコーポレートサイトは、グリッドによる統一感とベースカラー・メインカラーの調和、適度な余白で疲れにくいレイアウトが情報を段階的に理解させていた点が「良かった構造」として参考になった。',
@@ -79,7 +115,7 @@ const WORKS = [
     subTerm: '調査・分析からワイヤーフレーム、UIデザインの完成まで一気通貫して制作。',
     beforeLabel: 'BEFORE', beforeNote: '', afterLabel: 'AFTER', afterNote: '落ち着いた配色に再構築し、CTAのコントラストを強化' },
 
-  { num: '06', thumb: 'assets/pf-alt-06.webp', hero: 'assets/pf-hero-06.webp', before: 'assets/pf-b-06.webp', after: 'assets/pf-a-06.webp', goal: "HPへの遷移率（クリック率）向上", points: ["「国内で本格フィンランドサウナ」という価値を一行で言い切った","夜空とサウナ小屋の写真を主役にし、非日常感を写真で伝えた","説明的なテキストを削り、ボタンの視認性と余白を4段階で磨き込んだ"], title: 'The Sauna', hideFull: true, t1: 'バナー', t2: '課題制作', t3: 'リサーチ・情報設計・デザイン',
+  { slug: 'the-sauna', type: 'バナー', status: '課題・トレース', featured: false, summary: 'HPへの遷移率（クリック率）向上', thumb: 'assets/pf-alt-06.webp', hero: 'assets/pf-hero-06.webp', before: 'assets/pf-b-06.webp', after: 'assets/pf-a-06.webp', goal: "HPへの遷移率（クリック率）向上", points: ["「国内で本格フィンランドサウナ」という価値を一行で言い切った","夜空とサウナ小屋の写真を主役にし、非日常感を写真で伝えた","説明的なテキストを削り、ボタンの視認性と余白を4段階で磨き込んだ"], title: 'The Sauna', hideFull: true, t1: 'バナー', t2: '課題・トレース', t3: 'リサーチ・情報設計・デザイン',
     lede: '遷移率の向上を狙った訴求バナー。ボツ案を重ねながら、4段階で情報の強弱を磨き込みました。',
     leadIssue: '体験価値があるのに、その魅力がファーストビューで伝わりきっていない。',
     subIssue: '「国内（長野）でリアルなフィンランドサウナを体験できる」という価値と、都内からのアクセスの良さが伝わっていないという課題を設定。ゲストハウスLAMP併設のフィンランド式サウナへの遷移バナー改善に取り組んだ。',
@@ -93,8 +129,77 @@ const WORKS = [
     subTools: 'リサーチから情報設計、ビジュアルデザインまでを担当。Figmaでのカーニングの限界を感じ、Illustrator・Photoshopとの使い分けの必要性も実感した。',
     term: '約10日間',
     subTerm: 'ラフ案から完成まで、ボツ案を重ねながら4段階で情報の強弱を磨き込んだ。',
-    beforeLabel: 'BEFORE', beforeNote: '①イラスト＋コピー案。情報不足と判断したボツ案', afterLabel: 'AFTER', afterNote: '④説明的テキストを削り、余白を詰めた最終案' }
+    beforeLabel: 'BEFORE', beforeNote: '①イラスト＋コピー案。情報不足と判断したボツ案', afterLabel: 'AFTER', afterNote: '④説明的テキストを削り、余白を詰めた最終案' },
+
+  { slug: 'quadrat-gallery', type: 'Webサイト', status: 'QUADRAT', featured: false, summary: 'アートブランドそのものの表現', thumb: 'assets/pf-alt-02.webp', hero: 'assets/pf-hero-02.webp', before: 'assets/pf-b-02.webp', after: 'assets/pf-a-02.webp', goal: "アートブランドそのものの表現", points: ["作品が主役になるよう余白を最優先し、装飾を削って整然としたグリッドに寄せた","額縁ごと作品を並べ、クリックで全画面表示に切り替える鑑賞体験をつくった","カラーパレットを3回組み替え、硬質さと温かみの中間に着地させた"], title: 'QUADRAT art gallery', url: 'works/quadrat-v1/',
+    update: {
+      date: '2026年10月',
+      title: '1つのサイトから、3つの役割へ。URLと構造を作り直した',
+      rows: [
+        ['きっかけ', '作品が増えるにつれて、HP・ギャラリー・ポートフォリオの役割が混ざってきた。', '見る人が「どこに何があるか」で迷わない構造にしたいと考えた。上の「公開中のサイト」は、7月に作った最初の版（v1）。'],
+        ['変えたこと', 'URLと階層を整理し、QUADRATハブ・ギャラリー・ポートフォリオの3つに役割を分けた。', 'ハブは /quadrat/、作品は /gallery/、制作実績は /portfolio/。旧URLは301転送で引き継いだ。ギャラリーは白背景・額縁と影なしに揃えてハブと世界観をそろえ、ハブへ戻るリンクを追加。ハブは背景色の切替を太陽／月のアイコンにし、制作の様子の動画を挟み、スマホでもヘッダーが収まるよう調整した。'],
+        ['軽くした', 'ポートフォリオの重い画像9枚をWebPにして、64MBから約3MBへ。', '全ページのスクリーンショットは、縦長のまま画質を保って容量だけ減らした。'],
+        ['考え方', '「どう見せるか」より「どう伝わる構造か」。', '作品データは1か所で管理し、並びを変えてもURLが変わらないslug方式にした。旧リンクも切れない。']
+      ],
+      links: [
+        { label: 'QUADRAT HP（v2）', href: '../quadrat/' },
+        { label: 'Gallery（v2）', href: '../gallery/' }
+      ]
+    },
+    video: 'assets/quadrat.mp4', pcFull: 'assets/quadrat_full.webp', t1: 'ギャラリーサイト', t2: 'QUADRAT', t3: 'デザイン・コーディング',
+    lede: '自身のアートブランドのギャラリーサイト。ムードボードから実装まで、設計の全工程を1人で担当しました。',
+    leadIssue: '4ヶ月の学習成果を、オリジナル制作を通じて実践検証したいと考えた。',
+    subIssue: '感覚的なアート表現を、デザインという視点で論理的に整理し、他者に伝えられる形に変換したいという個人的な転換点でもあった。ワイヤーフレームより先にムードボード作りから着手し、言葉にしきれなかった視覚的方向性を可視化してから構造に落とし込んだ。',
+    leadGoal: '設計から実装までを一気通貫で行い、ブランド表現そのものとしてサイトを完成させること。',
+    subGoal: 'HOME / ART WORK / ABOUT / PROFILE / NEWS / CONTACT というシンプルな骨組みのもと、主役であるアート作品の存在感が一番引き立つ空間設計を最優先した。',
+    leadTarget: 'ものづくりやデザインに向き合う人。',
+    subTarget: '完成形だけでなく、思考プロセスや試行錯誤そのものを共有し、ヒントや共感を届けたいと設定した。',
+    leadDesign: 'ミニマリズム × バウハウスの機能美 × ワンラインアートの思想。',
+    subDesign: '過剰な装飾を排した整然としたグリッド感と、作品と文字が「呼吸する」余白設計を意識した。当初は硬質でスタイリッシュな方向を目指していたが、CSS・アニメーションの試行錯誤の中で温かみや遊び心が加わり、想定よりやわらかい着地に。カラーパレットも3回ほど試行してようやく現在の配色に到達した。',
+    tools: 'Figma / Claude Code',
+    subTools: 'ディレクション・情報設計・ビジュアルデザイン・フロントエンド実装のすべてを1人で担当。AIを壁打ち相手にしながら、レンズ風メニューアニメーションや紙芝居風のABOUTセクションなど、それまで習得した範囲を超えたCSS / jQueryにも挑戦した。',
+    term: '約1週間（2026年7月26日〜8月3日）',
+    subTerm: '構想は7月頭から。ムードボード制作、情報設計、ビジュアルデザイン、実装まで一貫して1人で完走した。',
+    beforeLabel: 'BEFORE', beforeNote: 'ミニマルを意識した初期のカラーパレット案', afterLabel: 'AFTER', afterNote: 'レンズ風メニューと余白設計に着地した最終形' },
+
+  { slug: 'yoru-denki', type: 'バナー', status: '架空', featured: false, summary: '電気料金の見直しを促す訴求バナー', thumb: 'assets/bn-yoru-denki-t.webp', hero: 'assets/bn-yoru-denki.webp', heroContain: true,
+    title: '夜の電気代 バナー', t1: 'バナー', t2: '架空', t3: 'デザイン', notice: '※架空の課題として制作したバナーです。コピー内の数値・条件は実在しません。',
+    goal: '夜の電気代の見直しを促す、SNS向けの告知（1:1）',
+    points: ['先に電力会社3社のバナーとファーストビューを見て、色・文言・オファーの出し方を一言ずつメモした', '稲妻のモチーフは使わず、「夜の電気代」を黄色と白の大きな文字にして、視線を引きつけた', '「夜更かししがちなあなたへ」を円弧に並べ、画面にリズムをつけた', '「最大4,000円お得！」の数字を大きく置き、光の粒で飾って、オファーを目立たせた'],
+    lede: '架空の電力会社「夜でんきプラン」のSNS告知バナー。黒背景と光の線で、夜の静けさと先進性を出しながら、大きな文字で伝わる構造をつくる練習として制作しました。',
+    leadDesign: '黒背景に光の線。稲妻に頼らず、大きな文字で見せた。',
+    subDesign: '先に電力会社3社のバナーを見て、色・文言・オファーの出し方をメモした（深紺×ネオンブルーで具体的な節約額を出す／黒×ダークパープルで生活の変化を提案する／黒×高彩度の光のラインで切り替えの手軽さを強調する）。そのうえで、夜景とピンク・ブルーの光で「夜でんき」の世界観をそろえ、キャッチは黄色と白の大きな文字で見せた。次に直すなら、黄色い文字に薄い影を足す、円弧の文字をスマホの縮小でも読める太さにする、オファーの枠を光の粒になじませる。',
+    tools: 'Figma / Illustrator',
+    subTools: '構成はFigma、光の弧はIllustratorでつくった。',
+    term: '2026年10月26日',
+    subTerm: 'SNS向けの正方形（1:1）のバナー練習として制作。' },
+
+  { slug: 'zairou-promo', type: 'POP', types: ['POP', 'バナー'], status: 'QUADRAT', featured: false, summary: '在廊（11/20〜22）を知らせる、A4のPOP4案と、ストーリーズ・スマホ壁紙用のバナー', thumb: 'assets/bn-zairou-pop-a-t.webp',
+    title: '在廊 告知（POP・バナー）', t1: 'POP', t2: 'QUADRAT', t3: 'デザイン',
+    gallery: [
+      { src: 'assets/bn-zairou-pop-a.webp', tag: 'POP', title: 'Ver.A', note: '「在廊」の2文字を主役にした案' },
+      { src: 'assets/bn-zairou-pop-b.webp', tag: 'POP', title: 'Ver.B', note: '写真を大きく見せ、日付を主役にした案' },
+      { src: 'assets/bn-zairou-pop-c.webp', tag: 'POP', title: 'Ver.C', note: '顔のイラストと写真を半分ずつ重ねた案（ずらし）' },
+      { src: 'assets/bn-zairou-pop-d.webp', tag: 'POP', title: 'Ver.D', note: '顔のイラストと写真を半分ずつ合わせた案' },
+      { src: 'assets/bn-zairou-story.webp', tag: 'ストーリーズ', title: '在廊中', note: '在廊中であることを知らせる、ストーリーズ用の縦型バナー' },
+      { src: 'assets/bn-zairou-calendar.webp', tag: 'ストーリーズ', title: 'カレンダー', note: '在廊日をカレンダーで知らせる、ストーリーズ用の縦型バナー' }
+    ] },
+
+  { slug: 'quadrat-graphic', type: 'Graphic', status: 'QUADRAT', featured: false, summary: 'ロゴ・名刺・ステッカーまで、ブランドのグラフィックを一貫して制作', thumb: 'assets/gw-1.png', href: 'graphic.html',
+    title: 'QUADRAT — Graphic Works', t1: 'Graphic', t2: 'QUADRAT', t3: 'デザイン' }
 ];
+
+// 旧URL（?w=01〜07）→ slug。すでに共有されたリンクを切らないための対応表
+const LEGACY_IDS = {
+  '01': 'unbound-beauty-salon', '02': 'tessera-recruit', '03': 'quadrat-gallery', '04': 'food-subscription-lp',
+  '05': 'dental-clinic', '06': 'school-lp', '07': 'the-sauna',
+  'zairou-pop-a': 'zairou-promo', 'zairou-pop-b': 'zairou-promo', 'zairou-pop-c': 'zairou-promo', 'zairou-pop-d': 'zairou-promo', 'zairou-story': 'zairou-promo', 'zairou-calendar': 'zairou-promo'
+};
+
+// 一覧表示用（WORKS から自動で作る）
+const WORK_LIST = WORKS.map(function (w) {
+  return { slug: w.slug, title: w.title, type: w.type, status: w.status, featured: w.featured, summary: w.summary, thumb: w.thumb, href: w.href, types: w.types };
+});
 
 const SNAPS = [
   { i: 0, n: '01', img: 'assets/pf-snap-1.webp', title: 'QUADRAT作品', body: 'MiniPoster。人の手で量産されるポストカードアート' },

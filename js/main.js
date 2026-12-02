@@ -98,50 +98,244 @@
      トップページ：Work 一覧
   ---------------------------------------------------------------- */
 
+  // 種別と区分（ここに並べた順がフィルタの並び順。data.js の type / status と同じ綴りにする）
+  var TYPES = ['Webサイト', 'LP', 'バナー', 'POP', 'Graphic'];
+  var CATS = ['クライアントワーク', '課題・トレース', '架空', 'QUADRAT'];
+  var filt = { type: '', cat: '' };
+
+  // 種別は複数にまたがる作品がある（types: ['POP', 'バナー'] など）。なければ type だけを見る
+  function hasType(w, t) {
+    return (w.types || [w.type]).indexOf(t) >= 0;
+  }
+
+  function matches(w) {
+    return (!filt.type || hasType(w, filt.type)) && (!filt.cat || w.status === filt.cat);
+  }
+
+  // 一覧の並び順：代表作 → 区分ごと（各グループ内は WORK_LIST の順）
+  function groupsOf(list) {
+    var groups = [{ label: '代表作', big: true, items: list.filter(function (w) { return w.featured; }) }];
+    CATS.forEach(function (c) {
+      groups.push({ label: c, big: false, items: list.filter(function (w) { return !w.featured && w.status === c; }) });
+    });
+    return groups.filter(function (g) { return g.items.length; });
+  }
+
+  // 絞り込みに関係なく、全作品を一覧と同じ順に並べた配列（詳細の番号と BACK / NEXT で使う）
+  function workOrder() {
+    return groupsOf(WORK_LIST.filter(function (w) { return !w.href; })).reduce(function (acc, g) { return acc.concat(g.items); }, []);
+  }
+
+  // フィルタの状態を URL（?type=…&cat=…）と同期する
+  function qparam(k) {
+    var m = location.search.match(new RegExp('[?&]' + k + '=([^&#]*)'));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return ''; }
+  }
+
+  function readFilter() {
+    var t = qparam('type'), c = qparam('cat');
+    filt.type = TYPES.indexOf(t) >= 0 ? t : '';
+    filt.cat = CATS.indexOf(c) >= 0 ? c : '';
+  }
+
+  function writeFilter() {
+    var q = [];
+    if (filt.type) q.push('type=' + encodeURIComponent(filt.type));
+    if (filt.cat) q.push('cat=' + encodeURIComponent(filt.cat));
+    if (window.history && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash); } catch (e) {}
+    }
+  }
+
+  // そのチップを押したとき何件出るか（もう一方の軸の選択は生かす）
+  function countFor(axis, v) {
+    return WORK_LIST.filter(function (w) {
+      var other = axis === 'type' ? (!filt.cat || w.status === filt.cat) : (!filt.type || hasType(w, filt.type));
+      var own = !v || (axis === 'type' ? hasType(w, v) : w.status === v);
+      return other && own;
+    }).length;
+  }
+
+  function renderFilter() {
+    var mount = document.getElementById('js-filter');
+    if (!mount) return;
+
+    function chip(axis, v, label, cur) {
+      var n = countFor(axis, v);
+      var on = cur === v;
+      return '<button type="button" class="wf-chip tag tag-outline" data-axis="' + axis + '" data-val="' + v + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '"' + (n === 0 && !on ? ' disabled' : '') + '>' +
+        label + '<small>' + n + '</small></button>';
+    }
+
+    function line(axis, title, vals, cur) {
+      return '<div class="wf-row"><h6>' + title + '</h6><div class="wf-chips">' +
+        chip(axis, '', 'すべて', cur) +
+        vals.map(function (v) { return chip(axis, v, v, cur); }).join('') +
+        '</div></div>';
+    }
+
+    mount.innerHTML = line('type', '種別', TYPES, filt.type) + line('cat', '区分', CATS, filt.cat);
+  }
+
+  function initFilter() {
+    var mount = document.getElementById('js-filter');
+    if (!mount) return;
+    readFilter();
+    renderFilter();
+    mount.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('.wf-chip');
+      if (!b || b.disabled) return;
+      var axis = b.getAttribute('data-axis');
+      var v = b.getAttribute('data-val');
+      var key = axis === 'type' ? 'type' : 'cat';
+      filt[key] = filt[key] === v ? '' : v;   // もう一度押すと解除
+      renderFilter();
+      renderWorks();
+      writeFilter();
+    });
+  }
+
+  function pad2(n) { return ('0' + n).slice(-2); }
+
+  var ARROW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
   function renderWorks() {
     var mount = document.getElementById('js-works');
     if (!mount) return;
 
+    var order = workOrder();
+    var shown = WORK_LIST.filter(matches);
+
     var count = document.getElementById('js-count');
     if (count) {
-      count.textContent = ('0' + WORKS.length).slice(-2) + ' projects';
+      count.textContent = (filt.type || filt.cat)
+        ? pad2(shown.length) + ' / ' + pad2(WORK_LIST.length) + ' projects'
+        : pad2(WORK_LIST.length) + ' projects';
     }
 
-    mount.innerHTML = WORKS.map(function (w, i) {
-      var href = 'work.html?w=' + w.num;
+    function numOf(slug) {
+      for (var i = 0; i < order.length; i++) if (order[i].slug === slug) return i + 1;
+      return 0;
+    }
 
-      var video = w.video
-        ? '<video data-src="' + w.video + '" muted loop playsinline preload="none"></video>' +
-          '<span class="badge">Hover to play</span>'
-        : '';
+    if (!shown.length) {
+      mount.innerHTML = '<p class="wl-empty">この組み合わせの作品は、まだありません。</p>';
+      return;
+    }
 
+    mount.innerHTML = groupsOf(shown).map(function (g) {
       return '' +
-        '<article class="work-item" data-reveal="' + (i % 2 === 0 ? 'left' : 'right') + '">' +
-          '<a class="blueprint thumb" href="' + href + '">' + CORNERS +
-            '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
-            video +
-          '</a>' +
-          '<div>' +
-            '<div class="num">' + w.num + '</div>' +
-            
-            '<h3>' + w.title + '</h3>' +
-            '<div class="tags">' +
-              '<span class="tag tag-outline">' + w.t1 + '</span>' +
-              '<span class="tag tag-outline">' + w.t2 + '</span>' +
-              '<span class="tag tag-outline">' + w.t3 + '</span>' +
-            '</div>' +
-            '<p>' + w.lede + '</p>' +
-            '<a class="btn btn-secondary" href="' + href + '">View More</a>' +
-          '</div>' +
-        '</article>';
+        '<section class="wl-group">' +
+          '<div class="wl-head"><h3>' + g.label + '</h3><span>' + pad2(g.items.length) + '</span></div>' +
+          g.items.map(function (w) {
+            return '' +
+              '<a class="wl-row' + (g.big ? ' is-lg' : '') + '" href="' + (w.href || 'work.html?w=' + w.slug) + '" data-reveal="up">' +
+                '<span class="wl-num">' + (numOf(w.slug) ? pad2(numOf(w.slug)) : '—') + '</span>' +
+                '<span class="blueprint wl-thumb">' + CORNERS +
+                  '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
+                '</span>' +
+                '<span class="wl-body">' +
+                  '<b class="wl-title">' + w.title + '</b>' +
+                  '<span class="wl-sum">' + w.summary + '</span>' +
+                  '<span class="wl-tags">' +
+                    '<span class="tag tag-outline">' + w.status + '</span>' +
+                    '<span class="tag tag-outline">' + w.type + '</span>' +
+                  '</span>' +
+                '</span>' +
+                '<span class="wl-arrow">' + ARROW + '</span>' +
+              '</a>';
+          }).join('') +
+        '</section>';
     }).join('');
 
     bindReveal();
   }
 
   /* ----------------------------------------------------------------
-     Work 詳細（work.html?w=01）
+     Work 詳細（work.html?w=slug。旧 ?w=01 形式も読み替える）
   ---------------------------------------------------------------- */
+
+  /* ----------------------------------------------------------------
+     HOME：代表作と、種別への入口
+  ---------------------------------------------------------------- */
+
+  function renderFeatured() {
+    var mount = document.getElementById('js-featured');
+    if (!mount) return;
+
+    var order = workOrder();
+    var items = WORK_LIST.filter(function (w) { return w.featured; });
+
+    function numOf(slug) {
+      for (var i = 0; i < order.length; i++) if (order[i].slug === slug) return i + 1;
+      return 0;
+    }
+
+    mount.innerHTML = '<section class="wl-group">' +
+      '<div class="wl-head"><h3>代表作</h3><span>' + pad2(items.length) + '</span></div>' +
+      items.map(function (w) {
+        return '' +
+          '<a class="wl-row is-lg" href="work.html?w=' + w.slug + '" data-reveal="up">' +
+            '<span class="wl-num">' + pad2(numOf(w.slug)) + '</span>' +
+            '<span class="blueprint wl-thumb">' + CORNERS +
+              '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
+            '</span>' +
+            '<span class="wl-body">' +
+              '<b class="wl-title">' + w.title + '</b>' +
+              '<span class="wl-sum">' + w.summary + '</span>' +
+              '<span class="wl-tags">' +
+                '<span class="tag tag-outline">' + w.status + '</span>' +
+                '<span class="tag tag-outline">' + w.type + '</span>' +
+              '</span>' +
+            '</span>' +
+            '<span class="wl-arrow">' + ARROW + '</span>' +
+          '</a>';
+      }).join('') +
+      '</section>';
+
+    bindReveal();
+  }
+
+  function renderTypes() {
+    var mount = document.getElementById('js-types');
+    if (!mount) return;
+    mount.innerHTML = TYPES.map(function (t) {
+      var n = WORK_LIST.filter(function (w) { return hasType(w, t); }).length;
+      return '<a class="tag tag-outline wt-link" href="works.html?type=' + encodeURIComponent(t) + '">' + t + '<small>' + n + '</small></a>';
+    }).join('');
+  }
+
+  /* ----------------------------------------------------------------
+     ナビ：WORK のサブメニュー（PCはホバー、タッチ端末は1回目のタップで開く）
+  ---------------------------------------------------------------- */
+
+  function initNav() {
+    var subs = document.querySelectorAll('.nav-sub');
+    if (!subs.length) return;
+    var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+    for (var i = 0; i < subs.length; i++) {
+      (function (sub) {
+        var link = sub.firstElementChild;
+        if (touch && link) {
+          link.addEventListener('click', function (ev) {
+            if (!sub.classList.contains('is-open')) {
+              ev.preventDefault();
+              sub.classList.add('is-open');
+            }
+          });
+        }
+        document.addEventListener('click', function (ev) {
+          if (!sub.contains(ev.target)) sub.classList.remove('is-open');
+        });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') sub.classList.remove('is-open');
+        });
+      })(subs[i]);
+    }
+  }
 
   function row(label, lead, sub) {
     return '' +
@@ -157,10 +351,11 @@
   // 公開URLがある作品は、静止画ではなく公開中のサイトをそのまま埋め込む
   function liveView(w) {
     if (!w.url) return '';
+    var L = w.designPoints ? 'D' : 'C';
 
     return '' +
       '<section class="full live">' +
-        '<div class="det-sec-head"><span>C</span><h2>公開中のサイト</h2></div>' +
+        '<div class="det-sec-head"><span>' + L + '</span><h2>公開中のサイト</h2></div>' +
         '<div class="blueprint play-frame">' + CORNERS +
           '<iframe src="' + w.url + '" title="' + w.title + '" loading="lazy"></iframe>' +
         '</div>' +
@@ -173,6 +368,7 @@
 
   function fullView(w) {
     if (w.url || w.hideFull || (!w.pcFull && !w.spFull)) return '';
+    var L = w.designPoints ? 'D' : 'C';
 
     var pc = w.pcFull
       ? '<figure>' +
@@ -194,40 +390,120 @@
 
     return '' +
       '<section class="full">' +
-        '<div class="det-sec-head"><span>C</span><h2>全ページ</h2></div>' +
+        '<div class="det-sec-head"><span>' + L + '</span><h2>全ページ</h2></div>' +
         '<div class="full-grid' + (pc && sp ? '' : ' single') + '">' + pc + sp + '</div>' +
       '</section>';
+  }
+
+  // 設計のポイント（画像つき4項目）
+  // 「その後のアップデート」（w.update があるときだけ表示）
+  function updateView(w) {
+    var u = w.update;
+    if (!u) return '';
+    var L = w.designPoints ? 'E' : 'D';
+    return '' +
+      '<section class="det-sec">' +
+        '<div class="det-sec-head"><span>' + L + '</span><h2>その後のアップデート</h2></div>' +
+        '<p class="det-notice" style="margin-bottom:28px"><b>' + u.date + '</b>　' + u.title + '</p>' +
+        '<div class="det-rows">' +
+          u.rows.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
+        '</div>' +
+        (u.links && u.links.length
+          ? '<div class="play-foot" style="margin-top:28px">' +
+              u.links.map(function (l) {
+                return '<a class="btn btn-secondary" href="' + l.href + '" target="_blank" rel="noopener">' + l.label + '</a>';
+              }).join(' ') +
+            '</div>'
+          : '') +
+      '</section>';
+  }
+
+  function designPoints(w) {
+    if (!w.designPoints || !w.designPoints.length) return '';
+
+    return '' +
+      '<section class="det-sec">' +
+        '<div class="det-sec-head"><span>C</span><h2>設計のポイント</h2></div>' +
+        '<div class="dp-grid">' +
+          w.designPoints.map(function (p, i) {
+            return '' +
+              '<figure class="dp">' +
+                '<div class="blueprint frame">' + CORNERS +
+                  '<img src="' + p.img + '" alt="' + p.h + '" loading="lazy">' +
+                '</div>' +
+                '<figcaption>' +
+                  '<span>0' + (i + 1) + '</span>' +
+                  '<div><b>' + p.h + '</b><p>' + p.t + '</p></div>' +
+                '</figcaption>' +
+              '</figure>';
+          }).join('') +
+        '</div>' +
+      '</section>';
+  }
+
+  // 画像を何枚か並べる作品（gallery: [{ src, label, note }]）
+  function galleryView(w) {
+    if (!w.gallery || !w.gallery.length) return '';
+    return '<section class="gal">' + w.gallery.map(function (g) {
+      var name = g.title || g.label || '';
+      return '<figure>' +
+        '<div class="blueprint frame">' + CORNERS + '<img src="' + g.src + '" alt="' + (g.tag ? g.tag + ' ' : '') + name + '" loading="lazy"></div>' +
+        '<figcaption>' +
+          (g.tag ? '<span class="tag tag-outline">' + g.tag + '</span>' : '') +
+          (name ? '<b>' + name + '</b>' : '') +
+          (g.note ? '<span>' + g.note + '</span>' : '') +
+        '</figcaption>' +
+      '</figure>';
+    }).join('') + '</section>';
   }
 
   function renderDetail() {
     var mount = document.getElementById('js-detail');
     if (!mount) return;
 
-    var q = (location.search.match(/[?&]w=(\d+)/) || [])[1];
+    var q = (location.search.match(/[?&]w=([^&#]+)/) || [])[1];
+    try { q = q ? decodeURIComponent(q) : q; } catch (e) {}
+    var asked = q;
+    var legacy = q && LEGACY_IDS[q];          // 旧URL（?w=01 など）は slug に読み替える
+    if (legacy) q = legacy;
     var i = 0;
     for (var n = 0; n < WORKS.length; n++) {
-      if (WORKS[n].num === q) { i = n; break; }
+      if (WORKS[n].slug === q) { i = n; break; }
     }
 
     var w = WORKS[i];
-    var prev = WORKS[(i + WORKS.length - 1) % WORKS.length];
-    var next = WORKS[(i + 1) % WORKS.length];
+
+    // BACK / NEXT は一覧と同じ順でつなぐ（端は従来どおり反対側へループ）
+    var order = workOrder();
+    var k = 0;
+    for (var o = 0; o < order.length; o++) {
+      if (order[o].slug === w.slug) { k = o; break; }
+    }
+    var prev = { slug: order[(k + order.length - 1) % order.length].slug };
+    var next = { slug: order[(k + 1) % order.length].slug };
+
+    // 旧URL・パラメータ無しで開かれたときは、アドレスバーを正しいslugに揃える
+    if (window.history && history.replaceState && asked !== w.slug) {
+      try { history.replaceState(null, '', 'work.html?w=' + w.slug + location.hash); } catch (e) {}
+    }
 
     document.title = w.title + ' — Kayo Itakura';
 
     mount.innerHTML = '' +
-      '<div class="det-num"><span>' + w.num + '</span></div>' +
+      '<div class="det-num"><span>' + pad2(k + 1) + '</span></div>' +
       '<h1 class="det-title">' + w.title + '</h1>' +
       '<div class="det-tags">' +
-        '<span class="tag tag-outline">' + w.t1 + '</span>' +
-        '<span class="tag tag-outline">' + w.t2 + '</span>' +
+        '<a class="tag tag-outline" href="works.html?type=' + encodeURIComponent(w.type) + '#work">' + w.t1 + '</a>' +
+        '<a class="tag tag-outline" href="works.html?cat=' + encodeURIComponent(w.status) + '#work">' + w.status + '</a>' +
         '<span class="tag tag-outline">' + w.t3 + '</span>' +
         (w.url
           ? '<a class="btn btn-primary" style="margin-left:14px" href="' + w.url + '" target="_blank" rel="noopener">View Site</a>'
           : (w.pending ? '<span class="wip">View Site — 準備中</span>' : '')) +
       '</div>' +
 
-      '<div class="blueprint det-sum">' + CORNERS +
+      (w.notice ? '<p class="det-notice">' + w.notice + '</p>' : '') +
+
+      (w.goal ? '<div class="blueprint det-sum">' + CORNERS +
         '<div>' +
           '<h6>目的</h6>' +
           '<div class="det-sum-goal">' + w.goal + '</div>' +
@@ -235,34 +511,38 @@
         '<div>' +
           '<h6>達成のためにしたこと</h6>' +
           '<ol class="det-sum-list">' +
-            w.points.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
+            (w.points || []).map(function (t) { return '<li>' + t + '</li>'; }).join('') +
           '</ol>' +
         '</div>' +
-      '</div>' +
+      '</div>' : '') +
 
-      '<div class="blueprint det-hero">' + CORNERS +
+      (w.hero ? '<div class="blueprint det-hero' + (w.heroContain ? ' is-contain' : '') + '">' + CORNERS +
         '<img src="' + w.hero + '" alt="' + w.title + ' メインビジュアル">' +
-      '</div>' +
+      '</div>' : '') +
 
-      '<section class="det-sec">' +
+      galleryView(w) +
+
+      (w.leadIssue ? '<section class="det-sec">' +
         '<div class="det-sec-head"><span>A</span><h2>なぜ作ったか</h2></div>' +
         '<div class="det-rows">' +
           row('課題', w.leadIssue, w.subIssue) +
           row('目的', w.leadGoal, w.subGoal) +
           row('ターゲット', w.leadTarget, w.subTarget) +
         '</div>' +
-      '</section>' +
+      '</section>' : '') +
 
-      '<section class="det-sec">' +
+      (w.leadDesign ? '<section class="det-sec">' +
         '<div class="det-sec-head"><span>B</span><h2>どう作ったか</h2></div>' +
         '<div class="det-rows">' +
           row('デザイン', w.leadDesign, w.subDesign) +
           row('使用ツール', w.tools, w.subTools) +
           row('制作期間', w.term, w.subTerm) +
         '</div>' +
-      '</section>' +
+      '</section>' : '') +
 
-      '<section class="ba">' +
+      designPoints(w) +
+
+      (w.before && w.after ? '<section class="ba">' +
         '<figure>' +
           '<div class="blueprint frame">' + CORNERS +
             '<img src="' + w.before + '" alt="' + w.beforeLabel + '" loading="lazy">' +
@@ -275,16 +555,18 @@
           '</div>' +
           '<figcaption><span class="tag tag-outline">' + w.afterLabel + '</span><span>' + w.afterNote + '</span></figcaption>' +
         '</figure>' +
-      '</section>' +
+      '</section>' : '') +
 
       liveView(w) +
+
+      updateView(w) +
 
       fullView(w) +
 
       '<nav class="pager">' +
-        '<a class="btn btn-secondary" href="work.html?w=' + prev.num + '">BACK</a>' +
-        '<span>' + w.num + ' / ' + ('0' + WORKS.length).slice(-2) + '</span>' +
-        '<a class="btn btn-secondary" href="work.html?w=' + next.num + '">NEXT</a>' +
+        '<a class="btn btn-secondary" href="work.html?w=' + prev.slug + '">BACK</a>' +
+        '<span>' + pad2(k + 1) + ' / ' + pad2(order.length) + '</span>' +
+        '<a class="btn btn-secondary" href="work.html?w=' + next.slug + '">NEXT</a>' +
       '</nav>';
   }
 
@@ -350,6 +632,10 @@
   function init() {
     initReveal();
     initHoverVideo();
+    initNav();
+    initFilter();
+    renderFeatured();
+    renderTypes();
     renderWorks();
     renderDetail();
     renderSnaps();
