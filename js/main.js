@@ -201,6 +201,34 @@
 
   var ARROW = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
 
+  // 区分ごとのグループを、一覧の行にする（WORK ページとトップで共通）
+  function listHTML(groups, numOf) {
+    return groups.map(function (g) {
+      return '' +
+        '<section class="wl-group">' +
+          '<div class="wl-head"><h3>' + g.label + '</h3><span>' + pad2(g.items.length) + '</span></div>' +
+          g.items.map(function (w) {
+            return '' +
+              '<a class="wl-row' + (g.big ? ' is-lg' : '') + '" href="' + (w.href || 'work.html?w=' + w.slug) + '" data-reveal="up">' +
+                '<span class="wl-num">' + (numOf(w.slug) ? pad2(numOf(w.slug)) : '—') + '</span>' +
+                '<span class="blueprint wl-thumb">' + CORNERS +
+                  '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
+                '</span>' +
+                '<span class="wl-body">' +
+                  '<b class="wl-title">' + w.title + '</b>' +
+                  '<span class="wl-sum">' + w.summary + '</span>' +
+                  '<span class="wl-tags">' +
+                    '<span class="tag tag-outline">' + w.status + '</span>' +
+                    '<span class="tag tag-outline">' + w.type + '</span>' +
+                  '</span>' +
+                '</span>' +
+                '<span class="wl-arrow">' + ARROW + '</span>' +
+              '</a>';
+          }).join('') +
+        '</section>';
+    }).join('');
+  }
+
   function renderWorks() {
     var mount = document.getElementById('js-works');
     if (!mount) return;
@@ -225,30 +253,7 @@
       return;
     }
 
-    mount.innerHTML = groupsOf(shown).map(function (g) {
-      return '' +
-        '<section class="wl-group">' +
-          '<div class="wl-head"><h3>' + g.label + '</h3><span>' + pad2(g.items.length) + '</span></div>' +
-          g.items.map(function (w) {
-            return '' +
-              '<a class="wl-row' + (g.big ? ' is-lg' : '') + '" href="' + (w.href || 'work.html?w=' + w.slug) + '" data-reveal="up">' +
-                '<span class="wl-num">' + (numOf(w.slug) ? pad2(numOf(w.slug)) : '—') + '</span>' +
-                '<span class="blueprint wl-thumb">' + CORNERS +
-                  '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
-                '</span>' +
-                '<span class="wl-body">' +
-                  '<b class="wl-title">' + w.title + '</b>' +
-                  '<span class="wl-sum">' + w.summary + '</span>' +
-                  '<span class="wl-tags">' +
-                    '<span class="tag tag-outline">' + w.status + '</span>' +
-                    '<span class="tag tag-outline">' + w.type + '</span>' +
-                  '</span>' +
-                '</span>' +
-                '<span class="wl-arrow">' + ARROW + '</span>' +
-              '</a>';
-          }).join('') +
-        '</section>';
-    }).join('');
+    mount.innerHTML = listHTML(groupsOf(shown), numOf);
 
     bindReveal();
   }
@@ -266,34 +271,14 @@
     if (!mount) return;
 
     var order = workOrder();
-    var items = WORK_LIST.filter(function (w) { return w.featured; });
 
     function numOf(slug) {
       for (var i = 0; i < order.length; i++) if (order[i].slug === slug) return i + 1;
       return 0;
     }
 
-    mount.innerHTML = '<section class="wl-group">' +
-      '<div class="wl-head"><h3>代表作</h3><span>' + pad2(items.length) + '</span></div>' +
-      items.map(function (w) {
-        return '' +
-          '<a class="wl-row is-lg" href="work.html?w=' + w.slug + '" data-reveal="up">' +
-            '<span class="wl-num">' + pad2(numOf(w.slug)) + '</span>' +
-            '<span class="blueprint wl-thumb">' + CORNERS +
-              '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
-            '</span>' +
-            '<span class="wl-body">' +
-              '<b class="wl-title">' + w.title + '</b>' +
-              '<span class="wl-sum">' + w.summary + '</span>' +
-              '<span class="wl-tags">' +
-                '<span class="tag tag-outline">' + w.status + '</span>' +
-                '<span class="tag tag-outline">' + w.type + '</span>' +
-              '</span>' +
-            '</span>' +
-            '<span class="wl-arrow">' + ARROW + '</span>' +
-          '</a>';
-      }).join('') +
-      '</section>';
+    // 代表作のあとに、区分ごとの作品も並べる（グラフィックなど別ページの作品も含む）
+    mount.innerHTML = listHTML(groupsOf(WORK_LIST), numOf);
 
     bindReveal();
   }
