@@ -38,7 +38,7 @@ const WORKS = [
     subTerm: '設計・デザイン 7/1〜7/10、コーディング 7/10〜7/25',
     beforeLabel: 'BEFORE', beforeNote: '初期案。暗めのアースカラーで検証したバージョン', afterLabel: 'AFTER', afterNote: '視認性と親しみやすさを高めた最終配色' },
 
-  { slug: 'quadrat-hp', type: 'Webサイト', status: 'QUADRAT', featured: true, summary: 'Instagramから来た人に、作品と作り手をもう一歩知ってもらう', thumb: 'assets/qhp-thumb.webp', hero: 'assets/qhp-hero.webp', before: 'assets/pf-hero-02.webp', after: 'assets/qhp-devices.webp', url: 'https://kayo39.jp/quadrat/', pcFull: 'assets/qhp_pc-full.webp', spFull: 'assets/qhp_sp-full.webp', title: 'QUADRAT HP', t1: 'Webサイト', t2: 'QUADRAT', t3: '情報設計・デザイン・コーディング',
+  { slug: 'quadrat-hp', type: 'Webサイト', status: 'QUADRAT', featured: true, summary: 'Instagramから来た人に、作品と作り手をもう一歩知ってもらう', thumb: 'assets/qhp-thumb.webp', hero: 'assets/qhp-devices.webp', before: 'assets/pf-hero-02.webp', after: 'assets/qhp-hero.webp', url: 'https://kayo39.jp/quadrat/', pcFull: 'assets/qhp_pc-full.webp', spFull: 'assets/qhp_sp-full.webp', title: 'QUADRAT HP', t1: 'Webサイト', t2: 'QUADRAT', t3: '情報設計・デザイン・コーディング',
     goal: 'Instagramから来た人に、作品と作り手をもう一歩知ってもらう',
     points: ['見た人に思ってほしい4つ（飾ってもいいかも／どこで売っている／誰が描いている／どう描いている）の順に、セクションを並べた', '白と黒で秩序をつくり、オレンジは「ズレ」の色にした。見てほしい所と、触れたときだけに出す', 'スマホで来る人に合わせて、端末ごとに「出さないもの」を決めた。動画は後から軽く読み込む'],
     lede: '2021年から続けているアートブランドの、名刺がわりのサイト。「日常に、そっと違和感を。」を、画面のルールと動きに置き換えました。職業訓練の卒業制作として発表しています。',
@@ -61,7 +61,7 @@ const WORKS = [
       { h: '作る前に、目的を1行で決める', t: 'いちばん難しかったのは、HPの立ち位置を決めること。サイトごとに目的を1行で決めたら、構成もデザインも決まった。', img: 'assets/qhp-slide-12.webp' }
     ],
     slides: { title: '卒業制作の発表スライド', note: '職業訓練の卒業制作として、2026年12月に発表したスライド（全14枚）です。', count: 14, src: 'assets/qhp-slide-{n}.webp' },
-    beforeLabel: 'v1（2026年7月）', beforeNote: 'ギャラリーとHPを、1つのサイトにまとめていた最初の版', afterLabel: 'HP（v2）', afterNote: 'ロゴが拡大して入口になる、名刺がわりの1枚サイト。PCでもスマホでも同じ順番で読める' },
+    beforeLabel: 'v1（2026年7月）', beforeNote: 'ギャラリーとHPを、1つのサイトにまとめていた最初の版', afterLabel: 'HP（v2）', afterNote: 'ロゴが拡大して入口になる、名刺がわりの1枚サイト' },
 
   { slug: 'dental-clinic', type: 'Webサイト', status: '課題・トレース', featured: true, summary: '来院への心理的ハードルを下げる', thumb: 'assets/pf-alt-04.webp', hero: 'assets/pf-hero-04.webp', before: 'assets/pf-b-04.webp', after: 'assets/pf-a-04.webp', goal: "来院への心理的ハードルを下げる", points: ["治療目的と美容目的で入口を分け、それぞれの不安に先に答える構成にした","費用と施術内容を早い段階に置き、検索時の不安を残さないようにした","オフホワイトとベージュ・ゴールドで、医療機関特有の冷たさを緩和した"], title: '歯科医院Webサイト', pcFull: 'assets/dentalPcFull.webp', t1: 'Webサイト', t2: '課題・トレース', t3: 'リサーチ・情報設計・デザイン',
     lede: '来院をためらうユーザーの心理的ハードルを下げる。競合分析から情報設計、デザインまでを担当しました。',

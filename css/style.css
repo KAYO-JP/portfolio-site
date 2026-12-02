@@ -1378,3 +1378,6 @@ a.tag { text-decoration: none; }
 .deck-count b { font-size: 16px; color: var(--color-neutral-900); }
 .deck-hint { margin-left: auto; }
 @media (max-width: 700px) { .deck-hint { margin-left: 0; width: 100%; } }
+
+/* BEFORE／AFTER のラベルを折り返さない */
+.ba figcaption .tag { white-space: nowrap; flex-shrink: 0; }
