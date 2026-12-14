@@ -455,6 +455,11 @@
       '<section class="det-sec">' +
         '<div class="det-sec-head"><span>' + L + '</span><h2>その後のアップデート</h2></div>' +
         '<p class="det-notice" style="margin-bottom:28px"><b>' + u.date + '</b>　' + u.title + '</p>' +
+        (u.img
+          ? '<div class="blueprint det-hero" style="margin-bottom:28px">' + CORNERS +
+              '<img src="' + u.img + '" alt="' + w.title + ' 改善後の画面" loading="lazy">' +
+            '</div>'
+          : '') +
         '<div class="det-rows">' +
           u.rows.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
         '</div>' +

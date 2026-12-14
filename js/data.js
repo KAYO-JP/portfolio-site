@@ -20,6 +20,19 @@ const WORKS = [
     subTools: 'リサーチ〜情報設計〜UIデザイン〜コーディング（フロントエンド実装）までを一貫して担当。Figmaのデザインとコードの間に生まれる細かな仕様差分を自分で見つけて修正し、レスポンシブ対応（縦書き/横書きの出し分けなど）まで作り込んだ。',
     term: '2ヶ月（2026年8月〜9月）',
     subTerm: '調査・設計 8/3〜8/10、デザイン 8/10〜8/20、コーディング 8/20〜9/26',
+    update: {
+      date: '2026年12月',
+      title: '手で作ったサイトを、AIで補いながら改善（自主的な改善版）',
+      img: 'assets/pf-v2-01.webp',
+      rows: [
+        ['進め方', '自分の手で作ったサイトに、足りないところをAI（Claude Code）で補いました。', 'AIに改善案を出してもらい、私が選んで決めてから、実装を任せました。仕上がりは画面で確認し、気になる点は直してもらっています。'],
+        ['使いやすさ', '不具合を直し、スマホで迷わないようにしました。', 'FAQの回答が途中で切れる、メニューが閉じないなどを修正。画像を軽くして、予約ボタンはスマホの画面下に固定しました。'],
+        ['見せ方', '「解放」の世界観を、形と動きでもう少し伝えるようにしました。', '施術の流れは画面を固定して順に見せ、お悩みの一覧は丸い線と縦書きで組み直しています。']
+      ],
+      links: [
+        { label: '新版を見る', href: 'works/unboundBeautySalon/v2/index.html' }
+      ]
+    },
     beforeLabel: 'BEFORE', beforeNote: 'サロンの雰囲気を全面に出したFV', afterLabel: 'AFTER', afterNote: 'Unbound（解放）をさらに意識したFVに変更' },
 
   { slug: 'food-subscription-lp', type: 'LP', status: '課題・トレース', featured: true, summary: 'お試し購入への遷移率向上', thumb: 'assets/pf-alt-03.webp', hero: 'assets/pf-hero-03.webp', before: 'assets/pf-b-03.webp', after: 'assets/pf-a-03.webp', goal: "お試し購入への遷移率向上", points: ["スマホファーストで設計し、スクロールだけで理解から申込まで完結させた","CTAのオレンジを全編で一貫させ、行動の起点を一目で分かるようにした","丸ゴシックと明るいベージュで、清潔感と親しみやすさを両立させた"], title: '食材定期便LP', url: 'works/sugutabe/', video: 'assets/sugutabe.mp4', pcFull: 'assets/sugutabe_pc-full.webp', spFull: 'assets/sugutabe_sp-full.webp', t1: 'LP', t2: '課題・トレース', t3: 'デザイン・コーディング',
