@@ -217,6 +217,11 @@
                 '<span class="wl-body">' +
                   '<b class="wl-title">' + w.title + '</b>' +
                   '<span class="wl-sum">' + w.summary + '</span>' +
+                  // 制作範囲と使用ツール（scope を書いた作品＝サイト・LPだけに出る）
+                  (w.scope ? '<span class="wl-meta">' +
+                    '<span><i>制作範囲</i><span class="wl-scope">' + w.scope.replace(/・/g, '・<wbr>') + '</span></span>' +
+                    '<span><i>使用ツール</i>' + w.tools + '</span>' +
+                  '</span>' : '') +
                   '<span class="wl-tags">' +
                     '<span class="tag tag-outline">' + w.status + '</span>' +
                     '<span class="tag tag-outline">' + w.type + '</span>' +

@@ -302,6 +302,12 @@ a { color: var(--color-text); text-decoration: none; }
   text-wrap: pretty;
 }
 
+.wl-meta { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.7; color: var(--color-neutral-700); }
+.wl-meta > span { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 8px; }
+/* 「コーディング」などの単語の途中で折り返さない（折り返すのは「・」の後ろだけ） */
+.wl-scope { word-break: keep-all; overflow-wrap: anywhere; }
+.wl-meta i { font-style: normal; font-weight: 700; color: var(--color-accent-700); }
+
 .wl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .wl-tags .tag { white-space: nowrap; }
 
