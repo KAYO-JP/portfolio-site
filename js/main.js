@@ -345,9 +345,10 @@
       slides: !!w.slides,
       live: !!w.url,
       full: !w.url && !w.hideFull && !!(w.pcFull || w.spFull),
-      update: !!w.update
+      update: !!w.update,
+      history: !!(w.history && w.history.length)
     };
-    var seq = ['dp', 'slides', 'live', 'full', 'update'];
+    var seq = ['dp', 'slides', 'live', 'full', 'update', 'history'];
     var n = 2;
     for (var i = 0; i < seq.length; i++) {
       if (seq[i] === name) return 'ABCDEFGH'.charAt(n);
@@ -475,6 +476,18 @@
               }).join(' ') +
             '</div>'
           : '') +
+      '</section>';
+  }
+
+  // 変更履歴（history: [[日付, 見出し, 補足], ...]）。ページのいちばん下に、新しい順で並べる
+  function historyView(w) {
+    if (!w.history || !w.history.length) return '';
+    return '' +
+      '<section class="det-sec">' +
+        '<div class="det-sec-head"><span>' + secL(w, 'history') + '</span><h2>変更履歴</h2></div>' +
+        '<div class="det-rows">' +
+          w.history.map(function (h) { return row(h[0], h[1], h[2]); }).join('') +
+        '</div>' +
       '</section>';
   }
 
@@ -624,6 +637,8 @@
       updateView(w) +
 
       fullView(w) +
+
+      historyView(w) +
 
       '<nav class="pager">' +
         '<a class="btn btn-secondary" href="work.html?w=' + prev.slug + '">BACK</a>' +
