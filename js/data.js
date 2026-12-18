@@ -19,8 +19,8 @@ const WORKS = [
     tools: 'Figma / VS Code',
     scope: 'リサーチ・情報設計・UIデザイン・コーディング',
     subTools: 'リサーチ〜情報設計〜UIデザイン〜コーディング（フロントエンド実装）までを一貫して担当。Figmaのデザインとコードの間に生まれる細かな仕様差分を自分で見つけて修正し、レスポンシブ対応（縦書き/横書きの出し分けなど）まで作り込んだ。',
-    term: '2ヶ月（2026年8月〜9月）',
-    subTerm: '調査・設計 8/3〜8/10、デザイン 8/10〜8/20、コーディング 8/20〜9/26',
+    term: '2026年6月〜9月',
+    subTerm: 'ヒアリング・調査・デザイン 6月下旬、コーディング・修正 8月下旬〜9月上旬',
     update: {
       date: '2026年12月',
       title: '手で作ったサイトを、AIで補いながら改善（自主的な改善版）',
@@ -34,6 +34,11 @@ const WORKS = [
         { label: '新版を見る', href: 'works/unboundBeautySalon/v2/index.html' }
       ]
     },
+    history: [
+      ['2026.12.11–14', '改善版（V2）を追加した', 'AIで補いながら、予約ボタンやクーポンのバナーを見直した。'],
+      ['2026.08.29–09.05', 'コーディングと修正', 'ローディング演出を入れ、Figmaとの差分を直した。'],
+      ['2026.06.24', 'ヒアリング・調査・デザイン', 'ヒアリングシートから調査、デザインまで進めた。']
+    ],
     beforeLabel: 'BEFORE', beforeNote: 'サロンの雰囲気を全面に出したFV', afterLabel: 'AFTER', afterNote: 'Unbound（解放）をさらに意識したFVに変更' },
 
   { slug: 'food-subscription-lp', type: 'LP', status: '課題・トレース', featured: true, summary: 'お試し購入への遷移率向上', thumb: 'assets/pf-alt-03.webp', hero: 'assets/pf-hero-03.webp', before: 'assets/pf-b-03.webp', after: 'assets/pf-a-03.webp', goal: "お試し購入への遷移率向上", points: ["スマホファーストで設計し、スクロールだけで理解から申込まで完結させた","CTAのオレンジを全編で一貫させ、行動の起点を一目で分かるようにした","丸ゴシックと明るいベージュで、清潔感と親しみやすさを両立させた"], title: '食材定期便LP', url: 'works/sugutabe/', video: 'assets/sugutabe.mp4', pcFull: 'assets/sugutabe_pc-full.webp', spFull: 'assets/sugutabe_sp-full.webp', t1: 'LP', t2: '課題・トレース', t3: 'デザイン・コーディング',
@@ -120,8 +125,13 @@ const WORKS = [
     tools: 'HTML / CSS / JavaScript（静的サイト）/ Claude Code',
     scope: '情報設計・デザイン・コーディング・公開',
     subTools: '担当範囲は、情報設計・デザイン・コーディング・サーバーへの公開。',
-    term: '2026年10月〜11月',
-    subTerm: '素材・トークン作成 10月、コーディング・公開 11月',
+    term: '2026年9月〜11月',
+    subTerm: '分析・スタイル設定 9/27〜、設計・デザイン・ロゴ制作 10/4、コーディング・公開 11/1',
+    history: [
+      ['2026.11.01', 'コーディングして公開した', ''],
+      ['2026.10.04', '設計・デザイン・ロゴ制作', ''],
+      ['2026.09.27', '分析と、Figmaのスタイル設定を開始', '']
+    ],
     beforeLabel: '課題の整理', beforeNote: '「話す時間と入力する時間がほぼ同じ」という現状を図にした', afterLabel: 'ファーストビュー', afterNote: '一言と製品の画面。押してほしいボタンは1つだけ' },
 
   { slug: 'tessera-recruit', type: 'Webサイト', status: '架空', featured: true, summary: '見終わった人に、応募してもらうこと', thumb: 'assets/pf-alt-ts.webp', hero: 'assets/pf-hero-ts.webp', before: 'assets/pf-b-ts.webp', after: 'assets/pf-a-ts.webp', url: 'https://kayo39.jp/tessera/', title: 'Tessera 採用サイト', t1: 'Webサイト', t2: '架空', t3: '情報設計・デザイン・コーディング',
@@ -141,13 +151,17 @@ const WORKS = [
     tools: 'WordPress（Lightning 子テーマ）/ HTML・CSS / JavaScript / Contact Form 7 / Claude Code',
     scope: '情報設計・デザイン・コーディング・公開',
     subTools: '担当範囲は、情報設計・デザイン・コーディング・サーバーへの公開。',
-    term: '3日',
+    term: '3日（2026年10月5日〜7日）',
     subTerm: '全10ページ（トップ、会社概要、働く環境、募集職種、職種詳細3、選考フロー、エントリー、プライバシーポリシー）',
     designPoints: [
       { h: 'ボタンの使い分け', t: '塗り（オレンジ）は応募につながるものだけ。それ以外は輪郭だけにして、1画面でどれを一番押してほしいかがわかるようにした。', img: 'assets/tessera-position.png' },
       { h: '応募までの導線', t: 'トップ → 職種カード → 職種の詳細 → エントリー。どこからでも2クリック以内。全ページのフッターの上に、応募の帯を置いた。', img: 'assets/tessera-jobs.png' },
       { h: 'トップは各ページの「予告編」', t: '1セクションを「見出し1つ＋一言＋中身1組＋リンク1つ」にそろえた。気になったところから、詳しいページへ進める。', img: 'assets/tessera-top-full-pc.png' },
       { h: '選考フローをタイムラインに', t: '選考は緊張や考えることが多くなりがち。一つ一つクリアしていくゲームのような感覚で楽しんでほしくて、ステップを順に並べた。', img: 'assets/tessera-flow-timeline.png' }
+    ],
+    history: [
+      ['2026.11.01', 'WordPressに入れ直して修正した', ''],
+      ['2026.10.05–07', '分析・設計・デザイン・コーディング', '']
     ],
     beforeLabel: 'サービスLP', beforeNote: '同じ会社のサービスLP。製品の画面を主役に「サービスを売る」', afterLabel: '採用サイト', afterNote: '働く人の写真を主役に「人を採る」。塗りのボタンは応募だけ' },
 
@@ -164,7 +178,7 @@ const WORKS = [
     tools: 'Figma',
     scope: 'リサーチ・ワイヤーフレーム・UIデザイン',
     subTools: 'リサーチ〜ワイヤーフレーム〜UIデザインまでを担当。既存2サイトのセクション構成と元のLPのトンマナを掛け合わせてワイヤーフレームを作成し、Before/Afterで変更点を比較検証した。',
-    term: '約10日間（2026年4月3日〜13日）',
+    term: '2026年5月2日',
     subTerm: '調査・分析からワイヤーフレーム、UIデザインの完成まで一気通貫して制作。',
     beforeLabel: 'BEFORE', beforeNote: '', afterLabel: 'AFTER', afterNote: '落ち着いた配色に再構築し、CTAのコントラストを強化' },
 
@@ -211,6 +225,11 @@ const WORKS = [
     subTools: 'ディレクション・情報設計・ビジュアルデザイン・フロントエンド実装のすべてを1人で担当。AIを壁打ち相手にしながら、レンズ風メニューアニメーションや紙芝居風のABOUTセクションなど、それまで習得した範囲を超えたCSS / jQueryにも挑戦した。',
     term: '約1週間（2026年7月26日〜8月3日）',
     subTerm: '構想は7月頭から。ムードボード制作、情報設計、ビジュアルデザイン、実装まで一貫して1人で完走した。',
+    history: [
+      ['2026.10〜', 'HPを独立させて、役割を分けた', 'ギャラリー・ポートフォリオ・HPのそれぞれに目的を決め直した。'],
+      ['2026.09.08–09', '無限キャンバスにして公開した', 'ドラッグで歩けるキャンバスを実装し、861枚を取り込んだ。画像はWebPで軽くした。'],
+      ['2026.07.26–08.03', 'v1：構想からデザイン・実装まで', '']
+    ],
     beforeLabel: 'BEFORE', beforeNote: 'ミニマルを意識した初期のカラーパレット案', afterLabel: 'AFTER', afterNote: 'レンズ風メニューと余白設計に着地した最終形' },
 
   { slug: 'yoru-denki', type: 'バナー', status: '架空', featured: false, summary: '電気料金の見直しを促す訴求バナー', thumb: 'assets/bn-yoru-denki-t.webp', hero: 'assets/bn-yoru-denki.webp', heroContain: true,
