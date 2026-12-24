@@ -1287,6 +1287,12 @@ a { color: var(--color-text); text-decoration: none; }
   .dp .frame { height: 220px; }
 }
 
+/* 発表スライド（16:9）は切らずに全体を見せる */
+.dp .frame:has(img[src*="qhp-slide"]) {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 
 /* ------------------------------------------------------------------
    Work フィルタ（種別 / 区分）とタグのリンク
