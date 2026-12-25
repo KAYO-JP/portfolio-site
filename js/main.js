@@ -213,6 +213,8 @@
                 '<span class="wl-num">' + (numOf(w.slug) ? pad2(numOf(w.slug)) : '—') + '</span>' +
                 '<span class="blueprint wl-thumb">' + CORNERS +
                   '<img src="' + w.thumb + '" alt="' + w.title + '" loading="lazy">' +
+                  // 四角い矢印。PCはホバーで伸びて文字が出る。スマホは最初から文字を出す
+                  '<span class="wl-go" aria-hidden="true"><span class="wl-go-t"><span>View more</span></span><span class="wl-go-a">' + ARROW + '</span></span>' +
                 '</span>' +
                 '<span class="wl-body">' +
                   '<b class="wl-title">' + w.title + '</b>' +
@@ -227,7 +229,6 @@
                     '<span class="tag tag-outline">' + w.type + '</span>' +
                   '</span>' +
                 '</span>' +
-                '<span class="wl-arrow">' + ARROW + '</span>' +
               '</a>';
           }).join('') +
         '</section>';
